@@ -7,6 +7,7 @@ package com.resurrection.settings.spoof.fragments.miscellaneous
 
 import android.app.Activity
 import android.app.ActivityManager
+import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -22,6 +23,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.Preference
+import androidx.preference.SwitchPreferenceCompat
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
@@ -36,6 +38,7 @@ import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
+import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -90,7 +93,7 @@ class TrickyStore : SettingsPreferenceFragment() {
         private val ROOTS_CACHE_TTL_MS = TimeUnit.DAYS.toMillis(30)
 
         // Keys & setting names
-        private const val KEYBOX_KEY                 = "spoof_trickystore_keybox"
+        internal const val KEYBOX_KEY                = "spoof_trickystore_keybox"
         private const val KEYBOX_SOURCE_KEY          = "spoof_trickystore_keybox_source"
         private const val KEYBOX_SOURCE_OFFICIAL     = "official"
         private const val KEYBOX_SOURCE_USER         = "user"
@@ -155,9 +158,57 @@ class TrickyStore : SettingsPreferenceFragment() {
             Settings.Secure.putString(resolver, Settings.Secure.SPOOF_GAMEPROPS_CONFIG, "")
             Settings.Secure.putString(resolver, PlayIntegrityFix.PIF_CONFIG_KEY, "")
         }
+
+        /** Hash and earliest leaf expiry. No network. Null when the payload is not a keybox. */
+        internal fun describeKeybox(raw: String?): KeyboxFacts? {
+            if (raw.isNullOrEmpty()) return null
+            val helper = TrickyStore()
+            val xml = helper.decodeKeyboxXml(raw) ?: return null
+            val chains = helper.extractChains(xml)
+            val expiry = chains.minOfOrNull { it.first().notAfter.time }
+            return KeyboxFacts(
+                helper.sha256Hex(xml.toByteArray(Charsets.UTF_8)), expiry)
+        }
+
+        /**
+         * The same revocation check the screen runs, for a background alert.
+         * [context] is used for the roots and revocation caches.
+         */
+        internal fun inspectForAlerts(context: Context, raw: String): AlertInspection? {
+            val facts = describeKeybox(raw) ?: return null
+            val helper = TrickyStore()
+            helper.alertContext = context
+            val (status, reason) = helper.performRevocationCheck(raw)
+            val expired = reason == "CERT_EXPIRED" ||
+                (facts.expiryMillis != null &&
+                    System.currentTimeMillis() >= facts.expiryMillis)
+            val kind = when {
+                status == RevocationStatus.REVOKED -> AlertKind.REVOKED
+                status == RevocationStatus.SUSPENDED -> AlertKind.SUSPENDED
+                expired -> AlertKind.EXPIRED
+                else -> AlertKind.OK
+            }
+            return AlertInspection(kind, reason, facts.expiryMillis, facts.hash)
+        }
     }
 
+    internal enum class AlertKind { REVOKED, SUSPENDED, EXPIRED, OK }
+
+    internal data class KeyboxFacts(val hash: String, val expiryMillis: Long?)
+
+    internal data class AlertInspection(
+        val kind: AlertKind,
+        val reason: String,
+        val expiryMillis: Long?,
+        val hash: String,
+    )
+
     // ---- Properties ---------------------------------------------------------
+
+    /** Set when a background alert runs the check with no fragment attached. */
+    private var alertContext: Context? = null
+
+    private fun contextForCheck(): Context = alertContext ?: requireContext()
 
     private val isTrickyStoreEnabled: Boolean
         get() = Settings.System.getInt(
@@ -202,6 +253,7 @@ class TrickyStore : SettingsPreferenceFragment() {
                 check(Settings.Secure.putString(ctx.contentResolver, KEYBOX_KEY, encoded)) {
                     getString(R.string.ts_write_failed)
                 }
+                KeyboxMonitor.sync(ctx)
                 Settings.Secure.putString(
                     ctx.contentResolver, KEYBOX_SOURCE_KEY, KEYBOX_SOURCE_USER)
                 saveLastFetchedTimestamp()
@@ -317,6 +369,12 @@ class TrickyStore : SettingsPreferenceFragment() {
             true
         }
 
+        findPreference<SwitchPreferenceCompat>("ts_keybox_alerts")?.setOnPreferenceChangeListener { _, newValue ->
+            KeyboxMonitor.setEnabled(requireContext(), newValue as Boolean)
+            refreshStatus()
+            true
+        }
+
         // Restore persisted status
         currentRevocationStatus = when (
             Settings.Secure.getString(
@@ -340,6 +398,7 @@ class TrickyStore : SettingsPreferenceFragment() {
         super.onResume()
         requireActivity().title = getString(R.string.tricky_store_title)
         refreshStatus()
+        KeyboxMonitor.sync(requireContext())
         if (!isTrickyStoreEnabled) return
 
         val lastChecked = Settings.Secure.getLong(
@@ -393,6 +452,35 @@ class TrickyStore : SettingsPreferenceFragment() {
 
         applyRevocationUi(currentRevocationStatus, currentRevocationReason)
         updateFetchButtonState(keyboxExists)
+        applyAlertsUi()
+    }
+
+    private fun applyAlertsUi() {
+        val pref = findPreference<SwitchPreferenceCompat>("ts_keybox_alerts") ?: return
+        val ctx = requireContext()
+        val facts = describeKeybox(
+            Settings.Secure.getString(ctx.contentResolver, KEYBOX_KEY))
+        val expiry = facts?.expiryMillis
+        val now = System.currentTimeMillis()
+        val expired = expiry != null && now >= expiry
+        val enabled = KeyboxMonitor.isEnabled(ctx)
+        val available = facts != null && !expired
+        pref.isEnabled = available
+        pref.isChecked = enabled && available
+        val blocked = ctx.getSystemService(NotificationManager::class.java)
+            ?.areNotificationsEnabled() == false
+        pref.summary = when {
+            expired -> getString(R.string.ts_alerts_summary_expired)
+            !enabled || facts == null -> getString(R.string.ts_alerts_summary_off)
+            blocked -> getString(R.string.ts_alerts_summary_blocked)
+            expiry == null -> getString(R.string.ts_alerts_summary_on)
+            now >= KeyboxMonitor.triggerAt(expiry) -> getString(R.string.ts_alerts_summary_due)
+            else -> getString(
+                R.string.ts_alerts_summary_scheduled,
+                DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT)
+                    .format(Date(KeyboxMonitor.triggerAt(expiry))),
+            )
+        }
     }
 
     private fun applyRevocationUi(status: RevocationStatus, reason: String = "") {
@@ -536,6 +624,8 @@ class TrickyStore : SettingsPreferenceFragment() {
     private fun handleActionableStatus(status: RevocationStatus) {
         when (status) {
             RevocationStatus.REVOKED, RevocationStatus.SUSPENDED -> {
+                // The user is looking at the verdict. Don't also notify about it.
+                KeyboxMonitor.markRevokedSeen(requireContext())
                 // Never wipe here: a revoked keybox may still be better than none.
                 // A user import stays even if the public list marks it revoked.
                 if (isUserImportedKeybox()) return
@@ -815,7 +905,7 @@ class TrickyStore : SettingsPreferenceFragment() {
      * FALLBACK_ROOT_*_SHA256 fingerprints.
      */
     private fun getTrustAnchors(): Set<X509Certificate> {
-        val resolver = requireContext().contentResolver
+        val resolver = contextForCheck().contentResolver
         val cached = Settings.Secure.getString(resolver, ROOTS_CACHE_KEY)
         val cachedAt = Settings.Secure.getLong(resolver, ROOTS_CACHED_AT_KEY, 0L)
         val now = System.currentTimeMillis()
@@ -881,9 +971,9 @@ class TrickyStore : SettingsPreferenceFragment() {
     } catch (_: Exception) { null }
 
     private fun cacheTrustAnchors(raw: String) {
-        Settings.Secure.putString(requireContext().contentResolver, ROOTS_CACHE_KEY, raw)
+        Settings.Secure.putString(contextForCheck().contentResolver, ROOTS_CACHE_KEY, raw)
         Settings.Secure.putLong(
-            requireContext().contentResolver, ROOTS_CACHED_AT_KEY, System.currentTimeMillis())
+            contextForCheck().contentResolver, ROOTS_CACHED_AT_KEY, System.currentTimeMillis())
     }
 
     // ---- Offline revocation cache --------------------------------------------
@@ -895,17 +985,17 @@ class TrickyStore : SettingsPreferenceFragment() {
      */
     private fun cacheRevokedSerial(serial: String) {
         Settings.Secure.putString(
-            requireContext().contentResolver, CACHED_REVOKED_SERIALS_KEY, serial)
+            contextForCheck().contentResolver, CACHED_REVOKED_SERIALS_KEY, serial)
         Settings.Secure.putLong(
-            requireContext().contentResolver, CACHED_REVOKED_AT_KEY,
+            contextForCheck().contentResolver, CACHED_REVOKED_AT_KEY,
             System.currentTimeMillis())
     }
 
     private fun clearCachedRevokedSerials() {
         Settings.Secure.putString(
-            requireContext().contentResolver, CACHED_REVOKED_SERIALS_KEY, "")
+            contextForCheck().contentResolver, CACHED_REVOKED_SERIALS_KEY, "")
         Settings.Secure.putLong(
-            requireContext().contentResolver, CACHED_REVOKED_AT_KEY, 0L)
+            contextForCheck().contentResolver, CACHED_REVOKED_AT_KEY, 0L)
     }
 
     /**
@@ -916,13 +1006,13 @@ class TrickyStore : SettingsPreferenceFragment() {
      */
     private fun checkCachedRevocation(serials: List<String>): Pair<RevocationStatus, String> {
         val cachedAt = Settings.Secure.getLong(
-            requireContext().contentResolver, CACHED_REVOKED_AT_KEY, 0L)
+            contextForCheck().contentResolver, CACHED_REVOKED_AT_KEY, 0L)
         if (cachedAt == 0L ||
             System.currentTimeMillis() - cachedAt > CACHE_TRUST_WINDOW_MS) {
             return Pair(RevocationStatus.UNKNOWN, "")
         }
         val cachedSerial = Settings.Secure.getString(
-            requireContext().contentResolver, CACHED_REVOKED_SERIALS_KEY)
+            contextForCheck().contentResolver, CACHED_REVOKED_SERIALS_KEY)
         return if (!cachedSerial.isNullOrEmpty() && serials.contains(cachedSerial)) {
             Pair(RevocationStatus.SUSPENDED, "CACHED_OFFLINE")
         } else {
@@ -1067,6 +1157,7 @@ class TrickyStore : SettingsPreferenceFragment() {
                             xml.toByteArray(Charsets.UTF_8), Base64.NO_WRAP)
                         Settings.Secure.putString(
                             requireContext().contentResolver, KEYBOX_KEY, encoded)
+                        KeyboxMonitor.sync(requireContext())
                         Settings.Secure.putString(
                             requireContext().contentResolver, KEYBOX_SOURCE_KEY, KEYBOX_SOURCE_OFFICIAL)
                         saveLastFetchedTimestamp()
@@ -1170,6 +1261,7 @@ class TrickyStore : SettingsPreferenceFragment() {
                 try {
                     Settings.Secure.putString(
                         requireContext().contentResolver, KEYBOX_KEY, "")
+                    KeyboxMonitor.sync(requireContext())
                     Settings.Secure.putLong(
                         requireContext().contentResolver, LAST_FETCHED_KEY, 0L)
                     toast(getString(R.string.ts_keybox_deleted))

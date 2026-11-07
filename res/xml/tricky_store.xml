@@ -48,6 +48,12 @@
             android:title="@string/ts_revocation_status"
             android:summary="@string/ts_revocation_no_keybox"
             android:icon="@drawable/ic_ts_status_unknown" />
+
+        <SwitchPreferenceCompat
+            android:key="ts_keybox_alerts"
+            android:title="@string/ts_alerts_title"
+            android:summary="@string/ts_alerts_summary_off"
+            android:persistent="false" />
     </PreferenceCategory>
 
     <PreferenceCategory
