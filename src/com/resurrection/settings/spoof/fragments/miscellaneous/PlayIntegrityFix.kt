@@ -9,6 +9,7 @@ import android.app.Activity
 import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.util.Log
@@ -33,6 +34,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.resurrection.settings.spoof.fragments.miscellaneous.TrickyStore
+import kotlin.math.abs
 import org.json.JSONObject
 
 class PlayIntegrityFix : SettingsPreferenceFragment() {
@@ -442,16 +444,17 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
                             .let { idx -> if (idx < 0) Int.MAX_VALUE else idx }
                     }
                 )
-                val modelNames = sortedProfiles.map {
-                    if (it.codename == PixelDeviceRepository.PIF_DEFAULT_CODENAME) {
-                        "${it.model} — ${getString(R.string.pif_recommended_suffix)}"
-                    } else {
-                        it.model
-                    }
-                }.toTypedArray()
+                val suggested = suggestedDevices(sortedProfiles)
+                val configuredDevice = activeConfigData["DEVICE"]
+                val modelNames = sortedProfiles.map { pickerLabel(it, suggested) }.toTypedArray()
+                // The active config's device, else the first launch-SDK match, else bluejay.
                 val preselectedIndex = sortedProfiles
-                    .indexOfFirst { it.codename == PixelDeviceRepository.PIF_DEFAULT_CODENAME }
-                    .let { if (it < 0) 0 else it }
+                    .indexOfFirst { it.device == configuredDevice }
+                    .takeIf { it >= 0 }
+                    ?: sortedProfiles.indexOfFirst { it.device in suggested }.takeIf { it >= 0 }
+                    ?: sortedProfiles.indexOfFirst {
+                        it.codename == PixelDeviceRepository.PIF_DEFAULT_CODENAME
+                    }.let { if (it < 0) 0 else it }
 
                 AlertDialog.Builder(requireContext())
                     .setTitle(R.string.pif_select_device)
@@ -474,6 +477,40 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
                 }
             }
         }
+    }
+
+    /**
+     * Codenames whose launch SDK best matches this phone: the closest level offered,
+     * the lower one on a tie. Devices at or below 31 match as 31. A codename missing
+     * from the framework table is never suggested.
+     */
+    private fun suggestedDevices(
+        profiles: List<PixelDeviceRepository.PixelProfile>,
+    ): Set<String> {
+        val initial = Build.VERSION.DEVICE_INITIAL_SDK_INT.takeIf { it > 0 }
+            ?: Build.VERSION.SDK_INT
+        val target = initial.coerceAtLeast(MIN_PIXEL_INITIAL_SDK)
+        val levels = profiles.mapNotNull { launchSdk(it.device) }.distinct()
+        if (levels.isEmpty()) return emptySet()
+        val best = levels.minWith(compareBy<Int>({ abs(it - target) }, { it }))
+        return profiles.filter { launchSdk(it.device) == best }.map { it.device }.toSet()
+    }
+
+    private fun launchSdk(device: String): Int? =
+        PixelDeviceRepository.getKnownInitialSdkInt(device)?.toIntOrNull()
+
+    private fun pickerLabel(
+        profile: PixelDeviceRepository.PixelProfile,
+        suggested: Set<String>,
+    ): String {
+        var label = profile.model
+        if (profile.codename == PixelDeviceRepository.PIF_DEFAULT_CODENAME) {
+            label = "$label — ${getString(R.string.pif_recommended_suffix)}"
+        }
+        if (profile.device in suggested) {
+            label = getString(R.string.pif_device_suggested, label)
+        }
+        return label
     }
 
     private fun saveProfileAsPif(profile: PixelDeviceRepository.PixelProfile) {
@@ -620,6 +657,8 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
         private const val PIF_ENABLED_KEY = "spoof_pif_enabled"
         internal const val LAST_AUTO_FETCH_KEY = "spoof_pif_last_auto_fetch"
         private const val MATCH_DEVICE_PROP = "ro.rr.device"
+        /** Lowest launch SDK of any Pixel in the table; older devices match to it. */
+        private const val MIN_PIXEL_INITIAL_SDK = 31
 
         private data class Flag(val name: String, val default: Boolean)
 
