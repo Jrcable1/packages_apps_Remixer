@@ -576,6 +576,14 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
                 // MODEL and MANUFACTURER can't be derived and stay as edited.
                 listOf("BRAND", "PRODUCT", "DEVICE", "ID", "INCREMENTAL", "TYPE", "TAGS",
                     "RELEASE", "_canary_month", "_canary_release_date").forEach { json.remove(it) }
+                // The stored initial SDK described the old device. Replace it when the new
+                // fingerprint names a known Pixel; an unknown codename must not keep the
+                // previous level or be given the Pixel 6a default.
+                val sdk = deviceFromFingerprint(value)?.let {
+                    PixelDeviceRepository.getKnownInitialSdkInt(it)
+                }
+                if (sdk != null) json.put("DEVICE_INITIAL_SDK_INT", sdk)
+                else json.remove("DEVICE_INITIAL_SDK_INT")
             }
             // A hand-edited field must survive the auto-refresh, which skips manually_imported.
             if (manualEdit) json.put("manually_imported", true)
@@ -710,6 +718,14 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
                 if (profile.isCanary) profile.releaseDate?.let { put("_canary_release_date", it) }
                 put("manually_imported", PixelPropsUtils.isMainlinePixelDevice())
             }
+        }
+
+        /** brand/product/device:release/... — the device token, or null when it isn't there. */
+        private fun deviceFromFingerprint(fingerprint: String): String? {
+            val parts = fingerprint.split('/')
+            if (parts.size < 3) return null
+            val device = parts[2].substringBefore(':').trim()
+            return device.ifEmpty { null }
         }
 
         private fun isManuallyImportedConfig(raw: String?): Boolean {
