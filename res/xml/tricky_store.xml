@@ -54,6 +54,11 @@
             android:title="@string/ts_alerts_title"
             android:summary="@string/ts_alerts_summary_off"
             android:persistent="false" />
+
+        <MultiSelectListPreference
+            android:key="ts_alerts_lead"
+            android:title="@string/ts_alerts_lead_title"
+            android:persistent="false" />
     </PreferenceCategory>
 
     <PreferenceCategory

@@ -375,6 +375,17 @@ class TrickyStore : SettingsPreferenceFragment() {
             true
         }
 
+        findPreference<androidx.preference.MultiSelectListPreference>("ts_alerts_lead")
+            ?.setOnPreferenceChangeListener { _, newValue ->
+                val days = (newValue as? Set<*>)
+                    ?.mapNotNull { it.toString().toIntOrNull() }
+                    ?.toSet()
+                    .orEmpty()
+                KeyboxMonitor.setLeadDays(requireContext(), days)
+                refreshStatus()
+                true
+            }
+
         // Restore persisted status
         currentRevocationStatus = when (
             Settings.Secure.getString(
@@ -474,12 +485,31 @@ class TrickyStore : SettingsPreferenceFragment() {
             !enabled || facts == null -> getString(R.string.ts_alerts_summary_off)
             blocked -> getString(R.string.ts_alerts_summary_blocked)
             expiry == null -> getString(R.string.ts_alerts_summary_on)
-            now >= KeyboxMonitor.triggerAt(expiry) -> getString(R.string.ts_alerts_summary_due)
+            KeyboxMonitor.nextReminderAt(ctx, expiry) == null ->
+                getString(R.string.ts_alerts_summary_due)
             else -> getString(
                 R.string.ts_alerts_summary_scheduled,
                 DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT)
-                    .format(Date(KeyboxMonitor.triggerAt(expiry))),
+                    .format(Date(KeyboxMonitor.nextReminderAt(ctx, expiry)!!)),
             )
+        }
+        applyLeadUi(available)
+    }
+
+    private fun applyLeadUi(available: Boolean) {
+        val pref = findPreference<androidx.preference.MultiSelectListPreference>("ts_alerts_lead")
+            ?: return
+        val ctx = requireContext()
+        val options = KeyboxMonitor.LEAD_DAY_OPTIONS
+        pref.entries = options.map {
+            resources.getQuantityString(R.plurals.ts_alerts_lead_days, it, it)
+        }.toTypedArray()
+        pref.entryValues = options.map { it.toString() }.toTypedArray()
+        val selected = KeyboxMonitor.leadDays(ctx)
+        pref.values = selected.map { it.toString() }.toSet()
+        pref.isEnabled = available
+        pref.summary = selected.sorted().joinToString(", ") {
+            resources.getQuantityString(R.plurals.ts_alerts_lead_days, it, it)
         }
     }
 
