@@ -62,6 +62,11 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        android:key="ts_kb_details"
+        android:title="@string/ts_kb_details_title"
+        android:dependency="spoof_trickystore_enabled" />
+
+    <PreferenceCategory
         android:key="ts_target_category"
         android:title="@string/ts_target_configuration"
         android:dependency="spoof_trickystore_enabled">

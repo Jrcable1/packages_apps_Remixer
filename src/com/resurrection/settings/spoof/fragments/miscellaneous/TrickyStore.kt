@@ -23,6 +23,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.Preference
+import androidx.preference.PreferenceCategory
 import androidx.preference.SwitchPreferenceCompat
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
@@ -464,6 +465,108 @@ class TrickyStore : SettingsPreferenceFragment() {
         applyRevocationUi(currentRevocationStatus, currentRevocationReason)
         updateFetchButtonState(keyboxExists)
         applyAlertsUi()
+        applyDetailsUi()
+    }
+
+    private fun applyDetailsUi() {
+        val category = findPreference<PreferenceCategory>("ts_kb_details") ?: return
+        val raw = Settings.Secure.getString(requireContext().contentResolver, KEYBOX_KEY)
+        val details = runCatching {
+            if (raw.isNullOrEmpty()) {
+                null
+            } else {
+                decodeKeyboxXml(raw)?.let { xml ->
+                    val chains = extractChainsWithAlgorithm(xml)
+                    if (chains.isEmpty()) null else KeyboxDetails.analyze(chains)
+                }
+            }
+        }.getOrNull()
+        category.removeAll()
+        category.isVisible = details != null
+        if (details == null) return
+
+        var row = 0
+        fun addRow(title: String, value: String, note: String? = null) {
+            category.addPreference(Preference(requireContext()).apply {
+                key = "ts_kb_row_${row++}"
+                this.title = title
+                summary = if (note.isNullOrEmpty()) value else "$value\n$note"
+                isSelectable = false
+                isPersistent = false
+            })
+        }
+
+        val sourceNote = when (details.manufacturerSource) {
+            KeyboxDetails.ManufacturerSourceKind.RKP ->
+                getString(R.string.ts_kb_source_rkp)
+            KeyboxDetails.ManufacturerSourceKind.SUBJECT ->
+                details.issuerOrganisation
+                    ?.let { getString(R.string.ts_kb_source_subject_org, it) }
+                    ?: getString(R.string.ts_kb_source_subject)
+            KeyboxDetails.ManufacturerSourceKind.NONE ->
+                details.issuerOrganisation
+                    ?.let { getString(R.string.ts_kb_source_org_only, it) }
+                    ?: getString(R.string.ts_kb_source_none)
+        }
+        addRow(
+            getString(R.string.ts_kb_manufacturer),
+            details.manufacturer ?: getString(R.string.ts_kb_manufacturer_unknown),
+            sourceNote,
+        )
+        details.teeVendor?.let { addRow(getString(R.string.ts_kb_tee_vendor), it) }
+        val software = KeyboxDetails.SecurityLevel.SOFTWARE in details.securityLevels
+        addRow(
+            getString(R.string.ts_kb_security_level),
+            details.securityLevels.joinToString(" \u00b7 ") { getString(securityLevelLabel(it)) },
+            getString(
+                if (software) R.string.ts_kb_level_software_note else R.string.ts_kb_level_note),
+        )
+        addRow(
+            getString(R.string.ts_kb_root),
+            details.rootLabels.joinToString(" \u00b7 ")
+                .ifEmpty { getString(R.string.ts_kb_root_unknown) },
+        )
+        for (key in details.keys) {
+            val rkp = key.rkp ?: continue
+            val note = listOfNotNull(
+                rkp.certsIssued?.let { getString(R.string.ts_kb_rkp_certs, it) },
+                rkp.issue?.let { getString(R.string.ts_kb_rkp_issue, it) },
+            ).joinToString("\n").ifEmpty { null }
+            addRow(
+                getString(R.string.ts_kb_rkp_title, key.algorithm),
+                listOfNotNull(rkp.manufacturer, rkp.validatedEntity)
+                    .joinToString(" \u00b7 ")
+                    .ifEmpty { getString(R.string.ts_kb_manufacturer_unknown) },
+                note,
+            )
+        }
+        val dateFormat = DateFormat.getDateInstance(DateFormat.MEDIUM)
+        for (key in details.keys) {
+            key.certs.forEachIndexed { index, cert ->
+                val role = when {
+                    index == 0 -> R.string.ts_kb_cert_attest_key
+                    cert.isRoot -> R.string.ts_kb_cert_root
+                    else -> R.string.ts_kb_cert_intermediate
+                }
+                addRow(
+                    getString(role, key.algorithm, cert.publicKey),
+                    cert.subject,
+                    getString(
+                        R.string.ts_kb_cert_note,
+                        cert.serialHex,
+                        dateFormat.format(Date(cert.notBefore)),
+                        dateFormat.format(Date(cert.notAfter)),
+                    ),
+                )
+            }
+        }
+    }
+
+    private fun securityLevelLabel(level: KeyboxDetails.SecurityLevel): Int = when (level) {
+        KeyboxDetails.SecurityLevel.STRONGBOX -> R.string.ts_kb_level_strongbox
+        KeyboxDetails.SecurityLevel.TEE -> R.string.ts_kb_level_tee
+        KeyboxDetails.SecurityLevel.SOFTWARE -> R.string.ts_kb_level_software
+        KeyboxDetails.SecurityLevel.UNKNOWN -> R.string.ts_kb_level_unknown
     }
 
     private fun applyAlertsUi() {
@@ -768,16 +871,41 @@ class TrickyStore : SettingsPreferenceFragment() {
      * The certificate chain of each <Key>, leaf first. A document without <Key> blocks is
      * treated as one chain.
      */
-    private fun extractChains(rawXml: String): List<List<X509Certificate>> {
+    private fun extractChains(rawXml: String): List<List<X509Certificate>> =
+        extractChainsWithAlgorithm(rawXml).map { it.second }
+
+    /**
+     * Each <Key> as (EC or RSA, chain leaf first). A document without <Key> blocks is one
+     * chain, labelled from the leaf public key. Certificates that do not parse are dropped.
+     */
+    private fun extractChainsWithAlgorithm(
+        rawXml: String,
+    ): List<Pair<String, List<X509Certificate>>> {
         // Same cleanup the framework does before parsing: invisible characters inside a PEM
         // block would otherwise make its certificate silently disappear from the chain.
         val xml = KeyBoxManager.sanitizeXml(rawXml)
-        val chains = Regex("<Key\\b[^>]*>([\\s\\S]*?)</Key>").findAll(xml)
-            .map { orderChain(extractCertificates(it.groupValues[1])) }
-            .filter { it.isNotEmpty() }
-            .toList()
-        if (chains.isNotEmpty()) return chains
-        return orderChain(extractCertificates(xml)).let { if (it.isEmpty()) emptyList() else listOf(it) }
+        val keys = Regex("<Key\\b([^>]*)>([\\s\\S]*?)</Key>").findAll(xml).mapNotNull { match ->
+            val chain = orderChain(extractCertificates(match.groupValues[2]))
+            if (chain.isEmpty()) return@mapNotNull null
+            val declared = Regex("""\balgorithm\s*=\s*["']([^"']+)["']""")
+                .find(match.groupValues[1])?.groupValues?.get(1)
+            normalisedKeyAlgorithm(declared, chain.first()) to chain
+        }.toList()
+        if (keys.isNotEmpty()) return keys
+        val loose = orderChain(extractCertificates(xml))
+        return if (loose.isEmpty()) emptyList()
+        else listOf(normalisedKeyAlgorithm(null, loose.first()) to loose)
+    }
+
+    /** Same spelling KeyBoxManager stores: ecdsa and ec become EC, rsa becomes RSA. */
+    private fun normalisedKeyAlgorithm(declared: String?, leaf: X509Certificate): String {
+        val token = declared?.trim()?.lowercase(Locale.US)
+        return when (token) {
+            null, "" -> leaf.publicKey.algorithm
+            "ec", "ecdsa" -> "EC"
+            "rsa" -> "RSA"
+            else -> declared!!.trim()
+        }
     }
 
     /**
