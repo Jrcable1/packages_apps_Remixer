@@ -122,6 +122,10 @@
 
 <string name="pif_device_suggested">%1$s · Suggested</string>
 
+<string name="pif_android_version">Android %1$d</string>
+
+<string name="pif_android_canary">Android Canary</string>
+
 <string name="pif_reset_advanced_message">Reset all advanced spoofing options to their defaults? The current fingerprint is kept.</string>
 
 <string name="pif_reset_advanced_summary">Restore the default value of every switch above. The fingerprint is kept</string>

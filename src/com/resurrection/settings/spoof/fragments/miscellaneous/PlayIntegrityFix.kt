@@ -504,6 +504,7 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
         suggested: Set<String>,
     ): String {
         var label = profile.model
+        androidVersionLabel(profile)?.let { label = "$label · $it" }
         if (profile.codename == PixelDeviceRepository.PIF_DEFAULT_CODENAME) {
             label = "$label — ${getString(R.string.pif_recommended_suffix)}"
         }
@@ -511,6 +512,14 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
             label = getString(R.string.pif_device_suggested, label)
         }
         return label
+    }
+
+    /** Release parsed from the fingerprint. Canary prints say so instead of a number. */
+    private fun androidVersionLabel(profile: PixelDeviceRepository.PixelProfile): String? {
+        if (profile.isCanary) return getString(R.string.pif_android_canary)
+        val release = PixelDeviceRepository.releaseFromFingerprint(profile.fingerprint) ?: return null
+        val major = release.substringBefore('.').toIntOrNull() ?: return null
+        return getString(R.string.pif_android_version, major)
     }
 
     private fun saveProfileAsPif(profile: PixelDeviceRepository.PixelProfile) {
