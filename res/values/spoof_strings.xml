@@ -112,6 +112,12 @@
 
 <string name="pif_imported_as">Imported as %s</string>
 
+<string name="pif_file_too_large">Config file is too large</string>
+
+<string name="pif_not_a_config">Not a valid PIF config</string>
+
+<string name="pif_write_failed">Could not save config</string>
+
 <string name="pif_invalid_fingerprint">Invalid fingerprint format</string>
 
 <string name="pif_no_config">No configuration loaded</string>
@@ -257,6 +263,10 @@
 <string name="ts_expiry_unknown">unknown expiry</string>
 
 <string name="ts_failed">Failed: %s</string>
+
+<string name="ts_file_too_large">File is too large</string>
+
+<string name="ts_write_failed">Could not save to settings</string>
 
 <string name="ts_fetch_keybox">Fetch official keybox</string>
 

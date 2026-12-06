@@ -96,6 +96,9 @@ class TrickyStore : SettingsPreferenceFragment() {
         private const val KEYBOX_SOURCE_USER         = "user"
         private const val TARGET_KEY                 = TrickyStoreAppSettings.TARGET_KEY
         internal const val PATCH_KEY                 = "spoof_trickystore_patch"
+        private const val MAX_KEYBOX_BYTES = 64 * 1024
+        private const val MAX_CAPTURE_BYTES = 256 * 1024
+        private const val MAX_TARGETS_BYTES = 256 * 1024
         // The patch level keys the framework reads, in both the text and the JSON format.
         private val PATCH_KEYS = setOf("system", "vendor", "boot", "all")
         private const val LAST_FETCHED_KEY           = "spoof_trickystore_last_fetched"
@@ -191,9 +194,14 @@ class TrickyStore : SettingsPreferenceFragment() {
                     toast(getString(R.string.ts_keybox_extract_failed, problem))
                     return@launch
                 }
-                val encoded = Base64.encodeToString(
-                    xml.toByteArray(Charsets.UTF_8), Base64.NO_WRAP)
-                Settings.Secure.putString(ctx.contentResolver, KEYBOX_KEY, encoded)
+                val xmlBytes = xml.toByteArray(Charsets.UTF_8)
+                require(xmlBytes.size <= MAX_KEYBOX_BYTES) {
+                    getString(R.string.ts_file_too_large)
+                }
+                val encoded = Base64.encodeToString(xmlBytes, Base64.NO_WRAP)
+                check(Settings.Secure.putString(ctx.contentResolver, KEYBOX_KEY, encoded)) {
+                    getString(R.string.ts_write_failed)
+                }
                 Settings.Secure.putString(
                     ctx.contentResolver, KEYBOX_SOURCE_KEY, KEYBOX_SOURCE_USER)
                 saveLastFetchedTimestamp()
@@ -222,8 +230,9 @@ class TrickyStore : SettingsPreferenceFragment() {
                 val n = input.read(chunk)
                 if (n < 0) break
                 total += n
-                if (total > 256 * 1024) {
-                    throw IllegalArgumentException("Capture is larger than 256 KiB")
+                if (total > MAX_CAPTURE_BYTES) {
+                    throw IllegalArgumentException(
+                        context.getString(R.string.ts_file_too_large))
                 }
                 out.write(chunk, 0, n)
             }
@@ -247,12 +256,18 @@ class TrickyStore : SettingsPreferenceFragment() {
         if (result.resultCode != Activity.RESULT_OK) return@registerForActivityResult
         result.data?.data?.let { uri ->
             try {
-                val text = requireContext().contentResolver.openInputStream(uri)
-                    ?.use { it.readBytes().toString(StandardCharsets.UTF_8) }
-                    ?.removePrefix("\uFEFF")
-                    ?.trim() ?: ""
-                Settings.Secure.putString(
-                    requireContext().contentResolver, TARGET_KEY, text)
+                val bytes = requireContext().contentResolver.openInputStream(uri)
+                    ?.use { it.readNBytes(MAX_TARGETS_BYTES + 1) } ?: ByteArray(0)
+                require(bytes.size <= MAX_TARGETS_BYTES) {
+                    getString(R.string.ts_file_too_large)
+                }
+                val text = bytes.toString(StandardCharsets.UTF_8)
+                    .removePrefix("\uFEFF")
+                    .trim()
+                check(Settings.Secure.putString(
+                    requireContext().contentResolver, TARGET_KEY, text)) {
+                    getString(R.string.ts_write_failed)
+                }
                 killGms()
                 toast(getString(R.string.ts_target_list_imported))
                 refreshStatus()
