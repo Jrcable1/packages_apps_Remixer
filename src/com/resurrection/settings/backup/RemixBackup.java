@@ -101,7 +101,7 @@ public final class RemixBackup {
     private static final Set<String> NEVER = Set.of("charge_report_history", "rr_ember_unlocked",
             "rr_island_owner", "rr_island_bounds", "rr_aod_active", "rr_aod_prev",
             "rr_nightstand_active", "rr_nightstand_prev_aod", "rr_nightstand_prev_face",
-            "rr_depth_subject_id", "rr_edge_scene_preview");
+            "rr_depth_subject_id", "rr_edge_scene_preview", "rr_charging_animation_preview");
     private static final String NEVER_PREFIX = "rr_backup_";
 
     private static final String WEEKLY_PREFIX = "rr-remix-weekly-";
