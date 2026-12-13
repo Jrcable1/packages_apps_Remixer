@@ -30,10 +30,10 @@ final class ChargingGlyph extends Drawable {
                 new Part("M20,7 A13,13 0 0 1 22.5,32.8", 0, 0xFFFF1F4F, 3f, 1f, 1f),
                 new Part("M13,21 H17 L18.5,17 L20.5,25 L22,21 H27", 0, 0xFFFF1F4F, 1.2f, 1f, 1f)});
         GLYPHS.put("rr_lightning", new Part[] {
-                new Part("M10,15 A10,10 0 1 0 30,15 A10,10 0 1 0 10,15 Z", 0, 0xFF3FA0FF, 2f, 1f, 0.3f),
-                new Part("M20,5 A10,10 0 1 1 13.2,22.3", 0, 0xFF7EBFFF, 2f, 1f, 1f),
-                new Part("M21,39 L17.5,33 L22,31 L19,27 L20,25", 0, 0xFF3FA0FF, 3.4f, 1f, 0.4f),
-                new Part("M21,39 L17.5,33 L22,31 L19,27 L20,25", 0, 0xFFF2F8FF, 1.4f, 1f, 1f)});
+                new Part("M10,15 A10,10 0 1 0 30,15 A10,10 0 1 0 10,15 Z", 0, 0xFFFF1F4F, 2f, 1f, 0.3f),
+                new Part("M20,5 A10,10 0 1 1 13.2,22.3", 0, 0xFFFF8A9E, 2f, 1f, 1f),
+                new Part("M21,39 L17.5,33 L22,31 L19,27 L20,25", 0, 0xFFFF1F4F, 3.4f, 1f, 0.4f),
+                new Part("M21,39 L17.5,33 L22,31 L19,27 L20,25", 0, 0xFFFFF8F7, 1.4f, 1f, 1f)});
         GLYPHS.put("pixel", new Part[] {
                 new Part("M6,36 A14,14 0 0 1 34,36", 0, 0xFF9EC3FF, 1.6f, 1f, 0.45f),
                 new Part("M11,36 A9,9 0 0 1 29,36", 0, 0xFF9EC3FF, 1.6f, 1f, 0.75f),
