@@ -272,6 +272,7 @@ public class DepthSettings extends SettingsPreferenceFragment {
         mLegendClock = legendRow(legend, R.string.depth_legend_clock, true);
         legendRow(legend, R.string.depth_legend_subject, false).setText("0");
         legendRow(legend, R.string.depth_legend_wall, false).setText("0");
+        alignLegend(legend);
         final TextView unit = new TextView(context);
         unit.setText(R.string.depth_legend_unit);
         unit.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10);
@@ -815,7 +816,8 @@ public class DepthSettings extends SettingsPreferenceFragment {
         dot.setSize(mUi.dp(6), mUi.dp(6));
         name.setCompoundDrawablesRelativeWithIntrinsicBounds(dot, null, null, null);
         name.setCompoundDrawablePadding(mUi.dp(6));
-        row.addView(name, new LinearLayout.LayoutParams(mUi.dp(60),
+        name.setSingleLine(true);
+        row.addView(name, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
         final TextView value = new TextView(context);
         value.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10);
@@ -825,8 +827,21 @@ public class DepthSettings extends SettingsPreferenceFragment {
         value.setMinWidth(mUi.dp(20));
         row.addView(value, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
-        legend.addView(row);
+        legend.addView(row, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
         return value;
+    }
+
+    private static void alignLegend(ViewGroup legend) {
+        int widest = 0;
+        for (int i = 0; i < legend.getChildCount(); i++) {
+            final View name = ((ViewGroup) legend.getChildAt(i)).getChildAt(0);
+            name.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
+            widest = Math.max(widest, name.getMeasuredWidth());
+        }
+        for (int i = 0; i < legend.getChildCount(); i++) {
+            ((ViewGroup) legend.getChildAt(i)).getChildAt(0).getLayoutParams().width = widest;
+        }
     }
 
     private Drawable icon(int res, int color) {
