@@ -165,6 +165,12 @@ public class AboutSpecsView extends LinearLayout {
             level = raw >= 0 && scale > 0 ? raw * 100 / scale : -1;
             int state = status.getIntExtra(BatteryManager.EXTRA_STATUS, -1);
             charging = state == BatteryManager.BATTERY_STATUS_CHARGING;
+            int designMah = status.getIntExtra(BatteryManager.EXTRA_DESIGN_CAPACITY, 0) / 1000;
+            double diff = Math.abs(designMah - capacity);
+            if (designMah >= 1000
+                    && (capacity < 100 || (diff > capacity / 20 && diff <= capacity / 4))) {
+                capacity = designMah;
+            }
         }
         String percent = level >= 0 ? NumberFormat.getPercentInstance().format(level / 100.0) : "";
         String capacityText = capacity > 0 ? context.getString(R.string.rr_about_battery_capacity,
