@@ -9,7 +9,6 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
-import android.os.BatteryManager;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.view.View;
@@ -18,28 +17,12 @@ import android.widget.TextView;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceViewHolder;
 
+import com.android.internal.rr.BypassChargeController;
 import com.android.settings.R;
-
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
 
 /** Battery cycle count and estimated capacity health header card, with "--" fallback. */
 public class BatteryHealthPreference extends Preference {
     private static final String FALLBACK = "--";
-    private static final String[] CYCLE_PATHS = {
-            "/sys/class/power_supply/battery/cycle_count",
-            "/sys/class/power_supply/bms/cycle_count",
-    };
-    private static final String[] CHARGE_FULL_PATHS = {
-            "/sys/class/power_supply/battery/charge_full",
-            "/sys/class/power_supply/bms/charge_full",
-    };
-    private static final String[] CHARGE_DESIGN_PATHS = {
-            "/sys/class/power_supply/battery/charge_full_design",
-            "/sys/class/power_supply/bms/charge_full_design",
-    };
 
     private String mHealthText = FALLBACK;
     private String mCyclesText = FALLBACK;
@@ -140,59 +123,23 @@ public class BatteryHealthPreference extends Preference {
 
     /** Reads kernel sysfs nodes safely, falling back to sticky battery extras or "--". */
     static Snapshot readSnapshot(Context context) {
-        long cycleCount = readFirstLong(CYCLE_PATHS);
-        if (cycleCount < 0) {
-            try {
-                final Intent battery = context.registerReceiver(null,
-                        new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
-                if (battery != null) {
-                    final int extra = battery.getIntExtra(BatteryManager.EXTRA_CYCLE_COUNT, -1);
-                    if (extra >= 0) {
-                        cycleCount = extra;
-                    }
-                }
-            } catch (RuntimeException ignored) {
-            }
+        Intent battery = null;
+        try {
+            battery = context.registerReceiver(null,
+                    new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+        } catch (RuntimeException ignored) {
         }
-        final long fullRaw = readFirstLong(CHARGE_FULL_PATHS);
-        final long designRaw = readFirstLong(CHARGE_DESIGN_PATHS);
+        final int cycleCount = BypassChargeController.readBatteryCycleCount(battery);
+        final int health = BypassChargeController.readBatteryHealthPercent();
+        final long[] capacity = BypassChargeController.readBatteryCapacityMah();
 
         final String cyclesText = cycleCount >= 0 ? String.valueOf(cycleCount) : FALLBACK;
-        String healthText = FALLBACK;
-        String detailText = null;
-        if (fullRaw > 0 && designRaw > 0) {
-            final long fullMah = toMilliAmpHours(fullRaw);
-            final long designMah = toMilliAmpHours(designRaw);
-            if (fullMah > 0 && designMah > 0) {
-                final int pct = Math.max(1, Math.min(100,
-                        Math.round(fullMah * 100f / designMah)));
-                healthText = context.getString(R.string.charge_report_health_percent, pct);
-                detailText = context.getString(R.string.charge_report_health_capacity_detail,
-                        fullMah, designMah);
-            }
-        }
+        final String healthText = health > 0
+                ? context.getString(R.string.charge_report_health_percent, health) : FALLBACK;
+        final String detailText = capacity != null
+                ? context.getString(R.string.charge_report_health_capacity_detail,
+                        capacity[0], capacity[1])
+                : null;
         return new Snapshot(healthText, cyclesText, detailText);
-    }
-
-    private static long toMilliAmpHours(long raw) {
-        // Kernels report charge_full in uAh (e.g. 4850000) or occasionally mAh (e.g. 4850).
-        return raw > 100_000L ? Math.round(raw / 1000.0) : raw;
-    }
-
-    private static long readFirstLong(String[] paths) {
-        for (String path : paths) {
-            final File file = new File(path);
-            if (!file.canRead()) {
-                continue;
-            }
-            try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-                final String line = reader.readLine();
-                if (line != null) {
-                    return Long.parseLong(line.trim());
-                }
-            } catch (IOException | NumberFormatException | SecurityException ignored) {
-            }
-        }
-        return -1L;
     }
 }
