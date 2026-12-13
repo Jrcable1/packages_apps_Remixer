@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"رکھیں"</string>
     <string name="charge_report_battery">"بیٹری"</string>
     <string name="charge_report_temp">"درجہ حرارت"</string>
-    <string name="charge_report_time">"وقت"</string>
     <string name="charge_report_title">چارج رپورٹس</string>
     <string name="charge_report_summary">ہر چارج کا خلاصہ جب آپ چارجر نکالیں</string>
     <string name="charge_report_min_title">صرف اگر اس نے کم از کم اضافہ کیا ہو</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">زیادہ سے زیادہ</string>
     <string name="charge_report_average">اوسط</string>
     <string name="charge_report_max_temp">زیادہ سے زیادہ درجہ حرارت</string>
-    <string name="charge_report_charger">چارجر</string>
-    <string name="charge_report_started">شروع ہوا</string>
     <string name="charge_report_wired">وائرڈ</string>
     <string name="charge_report_wireless">وائرلیس</string>
     <string name="charge_report_dock">ڈاک</string>

@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Palikti"</string>
     <string name="charge_report_battery">"Akumuliatorius"</string>
     <string name="charge_report_temp">"Temperatūra"</string>
-    <string name="charge_report_time">"Laikas"</string>
     <string name="charge_report_title">Įkrovimo ataskaitos</string>
     <string name="charge_report_summary">Kiekvieno įkrovimo santrauka, kai atjungiate</string>
     <string name="charge_report_min_title">Tik jei pridėjo bent</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Pikas</string>
     <string name="charge_report_average">Vidurkis</string>
     <string name="charge_report_max_temp">Maks. temperatūra</string>
-    <string name="charge_report_charger">Įkroviklis</string>
-    <string name="charge_report_started">Pradėta</string>
     <string name="charge_report_wired">Laidinis</string>
     <string name="charge_report_wireless">Belaidis</string>
     <string name="charge_report_dock">Lizdas</string>

@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Utzi bere horretan"</string>
     <string name="charge_report_battery">"Bateria"</string>
     <string name="charge_report_temp">"Tenperatura"</string>
-    <string name="charge_report_time">"Ordua"</string>
     <string name="charge_report_title">Karga-txostenak</string>
     <string name="charge_report_summary">Laburpena kargatzen amaitzen duzunean kargatu duzun aldi bakoitzaren</string>
     <string name="charge_report_min_title">Gehitu bada gutxienez</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Gorena</string>
     <string name="charge_report_average">Batezbestekoa</string>
     <string name="charge_report_max_temp">Tenperatura max.</string>
-    <string name="charge_report_charger">Kargagailua</string>
-    <string name="charge_report_started">Hasi zen</string>
     <string name="charge_report_wired">Kablea</string>
     <string name="charge_report_wireless">Hari gabekoa</string>
     <string name="charge_report_dock">Dock</string>

@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"ເກັບໄວ້"</string>
     <string name="charge_report_battery">"ແບັດເຕີຣີ"</string>
     <string name="charge_report_temp">"ອຸນຫະພູມ"</string>
-    <string name="charge_report_time">"ເວລາ"</string>
     <string name="charge_report_title">ລາຍງານການສາກ</string>
     <string name="charge_report_summary">ສະຫຼຸບທຸກຄັ້ງທີ່ສາກແບັດເມື່ອຖອດສາຍ</string>
     <string name="charge_report_min_title">ສະແດງສະເພາະເມື່ອເພີ່ມຢ່າງໜ້ອຍ</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">ສູງສຸດ</string>
     <string name="charge_report_average">ສະເລ່ຍ</string>
     <string name="charge_report_max_temp">ອຸນຫະພູມສູງສຸດ</string>
-    <string name="charge_report_charger">ເຄື່ອງສາກ</string>
-    <string name="charge_report_started">ເລີ່ມເວລາ</string>
     <string name="charge_report_wired">ສາຍ</string>
     <string name="charge_report_wireless">ໄຮ້ສາຍ</string>
     <string name="charge_report_dock">ດັອກ</string>

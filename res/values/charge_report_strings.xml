@@ -6,16 +6,12 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="charge_report_title">Charge reports</string>
     <string name="charge_report_summary">A summary of each charge when you unplug</string>
+    <string name="charge_report_reports">Reports</string>
     <string name="charge_report_min_title">Only if it added at least</string>
     <string-array name="charge_report_min_entries">
         <item>5%</item>
         <item>10%</item>
         <item>20%</item>
-    </string-array>
-    <string-array name="charge_report_min_values" translatable="false">
-        <item>5</item>
-        <item>10</item>
-        <item>20</item>
     </string-array>
     <string name="charge_report_keep_title">Keep</string>
     <string-array name="charge_report_keep_entries">
@@ -24,44 +20,55 @@
         <item>14 days</item>
         <item>30 days</item>
     </string-array>
-    <string-array name="charge_report_keep_values" translatable="false">
-        <item>3</item>
-        <item>7</item>
-        <item>14</item>
-        <item>30</item>
-    </string-array>
     <string name="charge_report_history_days">Last <xliff:g id="days" example="7">%1$d</xliff:g> days</string>
-    <string name="charge_report_row">+<xliff:g id="added" example="62">%1$d</xliff:g>%% · <xliff:g id="time" example="31 min">%2$s</xliff:g> · <xliff:g id="peak" example="55.0">%3$.1f</xliff:g> W</string>
+    <plurals name="charge_report_count">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> charge</item>
+        <item quantity="other"><xliff:g id="count" example="7">%d</xliff:g> charges</item>
+    </plurals>
     <string name="charge_report_today">Today, <xliff:g id="time" example="10:34">%1$s</xliff:g></string>
     <string name="charge_report_yesterday">Yesterday, <xliff:g id="time" example="23:40">%1$s</xliff:g></string>
     <string name="charge_report_day_time"><xliff:g id="day" example="Friday">%1$s</xliff:g>, <xliff:g id="time" example="18:12">%2$s</xliff:g></string>
     <string name="charge_report_minutes"><xliff:g id="minutes" example="31">%1$d</xliff:g> min</string>
+    <string name="charge_report_minutes_text"><xliff:g id="minutes" example="12.5">%1$s</xliff:g> min</string>
     <string name="charge_report_hours"><xliff:g id="hours" example="6">%1$d</xliff:g> h <xliff:g id="minutes" example="02">%2$02d</xliff:g> min</string>
-    <string name="charge_report_range"><xliff:g id="from" example="12">%1$d</xliff:g>%% → <xliff:g id="to" example="74">%2$d</xliff:g>%%</string>
+    <string name="charge_report_full_in">Full in <xliff:g id="charging" example="14 min">%1$s</xliff:g> · plugged in for <xliff:g id="plugged" example="7 h 08 min">%2$s</xliff:g></string>
+    <string name="charge_report_charged_in">Charged in <xliff:g id="time" example="36 min">%1$s</xliff:g></string>
+    <string name="charge_report_to_full"><xliff:g id="time" example="14 min">%1$s</xliff:g> to full</string>
+    <string name="charge_report_percent"><xliff:g id="percent" example="84">%1$d</xliff:g>%%</string>
+    <string name="charge_report_added_value">+<xliff:g id="added" example="16">%1$d</xliff:g>%%</string>
+    <string name="charge_report_watts_value"><xliff:g id="watts" example="15.5">%1$.1f</xliff:g> W</string>
+    <string name="charge_report_temp_value"><xliff:g id="temperature" example="32.7">%1$.1f</xliff:g> °C</string>
     <string name="charge_report_watts">Watts</string>
     <string name="charge_report_battery">Battery</string>
     <string name="charge_report_temp">Temperature</string>
+    <string name="charge_report_chart_peak">peak <xliff:g id="watts" example="15.5">%1$.1f</xliff:g> W</string>
+    <string name="charge_report_chart_range"><xliff:g id="from" example="84">%1$d</xliff:g>%% to <xliff:g id="to" example="100">%2$d</xliff:g>%%</string>
+    <string name="charge_report_chart_max">max <xliff:g id="temperature" example="32.7">%1$.1f</xliff:g> °C</string>
+    <string name="charge_report_chart_desc">Watts, battery level and temperature over the charge</string>
+    <string name="charge_report_full">Full</string>
+    <string name="charge_report_touch">Touch the chart to read any moment</string>
+    <string name="charge_report_card_desc"><xliff:g id="when" example="Yesterday, 22:45">%1$s</xliff:g>, <xliff:g id="from" example="84">%2$d</xliff:g> to <xliff:g id="to" example="100">%3$d</xliff:g> percent</string>
     <string name="charge_report_added">Added</string>
-    <string name="charge_report_time">Time</string>
     <string name="charge_report_peak">Peak</string>
     <string name="charge_report_average">Average</string>
     <string name="charge_report_max_temp">Max temp</string>
-    <string name="charge_report_charger">Charger</string>
-    <string name="charge_report_started">Started at</string>
     <string name="charge_report_wired">Wired</string>
     <string name="charge_report_wireless">Wireless</string>
     <string name="charge_report_usb">USB</string>
     <string name="charge_report_dock">Dock</string>
     <string name="charge_report_empty">No charges yet</string>
-    <string name="charge_report_health_title">Battery cycle health</string>
-    <string name="charge_report_health_capacity">Estimated health</string>
+    <string name="charge_report_empty_hint">Charge by at least <xliff:g id="percent" example="10">%1$d</xliff:g>%% and unplug. The report shows up here.</string>
+    <string name="charge_report_health_title">Battery health</string>
+    <string name="charge_report_health_source">Read from the battery\'s own gauge</string>
     <string name="charge_report_health_cycles">Charge cycles</string>
+    <string name="charge_report_health_full">Full charge now</string>
+    <string name="charge_report_health_design">Designed for</string>
     <string name="charge_report_health_percent"><xliff:g id="percent" example="97">%1$d</xliff:g>%%</string>
-    <string name="charge_report_health_capacity_detail"><xliff:g id="full" example="4850">%1$d</xliff:g> / <xliff:g id="design" example="5000">%2$d</xliff:g> mAh</string>
-    <string name="charge_report_soc_limit_category">Charge limit</string>
+    <string name="charge_report_mah"><xliff:g id="capacity" example="7,300">%1$s</xliff:g> mAh</string>
+    <string name="charge_report_health_note">The full-charge figure is the gauge\'s running estimate. It moves with temperature and recent use, so it can sit under the design number on a new battery.</string>
     <string name="charge_report_soc_limit_enabled_title">Limit charging level</string>
-    <string name="charge_report_soc_limit_enabled_summary">Hold battery charge at the target level below to reduce long-term wear</string>
+    <string name="charge_report_soc_limit_enabled_summary">Hold the battery at the level below to reduce long-term wear</string>
     <string name="charge_report_soc_limit_title">Stop charging at</string>
     <string name="charge_report_soc_limit_value"><xliff:g id="limit" example="80">%1$d</xliff:g>%%</string>
-    <string name="charge_report_footer">SystemUI reads the battery\'s current, voltage and temperature every 30 seconds while plugged in. The watts are what the phone measures, so they can differ from the number on the charger. Reports stay on the phone; nothing is uploaded.</string>
+    <string name="charge_report_footer">Measured by the phone every 30 seconds while it is plugged in, so the watts can differ from the number on the charger. Reports stay on the phone; nothing is uploaded.</string>
 </resources>

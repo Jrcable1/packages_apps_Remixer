@@ -2,7 +2,6 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="charge_report_battery">"ബാറ്ററി"</string>
     <string name="charge_report_temp">"താപനില"</string>
-    <string name="charge_report_time">"സമയം"</string>
     <string name="charge_report_title">ചാർജ് റിപ്പോർട്ടുകൾ</string>
     <string name="charge_report_summary">അൺപ്ലഗ് ചെയ്യുമ്പോൾ ഓരോ ചാർജിന്റെയും സംഗ്രഹം</string>
     <string name="charge_report_min_title">കുറഞ്ഞത് ഇത്രയും ചേർത്താൽ മാത്രം</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">പരമാവധി</string>
     <string name="charge_report_average">ശരാശരി</string>
     <string name="charge_report_max_temp">പരമാവധി താപനില</string>
-    <string name="charge_report_charger">ചാർജർ</string>
-    <string name="charge_report_started">ആരംഭിച്ച സമയം</string>
     <string name="charge_report_wired">വയർഡ്</string>
     <string name="charge_report_wireless">വയർലെസ്</string>
     <string name="charge_report_dock">ഡോക്ക്</string>

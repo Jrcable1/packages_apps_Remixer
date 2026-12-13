@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Simpan"</string>
     <string name="charge_report_battery">"Bateri"</string>
     <string name="charge_report_temp">"Suhu"</string>
-    <string name="charge_report_time">"Masa"</string>
     <string name="charge_report_title">Laporan pengecasan</string>
     <string name="charge_report_summary">Ringkasan setiap cas apabila anda mencabut</string>
     <string name="charge_report_min_title">Hanya jika ia menambah sekurang-kurangnya</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Puncak</string>
     <string name="charge_report_average">Purata</string>
     <string name="charge_report_max_temp">Suhu maks</string>
-    <string name="charge_report_charger">Pengecas</string>
-    <string name="charge_report_started">Bermula pada</string>
     <string name="charge_report_wired">Berwayar</string>
     <string name="charge_report_wireless">Tanpa wayar</string>
     <string name="charge_report_dock">Dok</string>

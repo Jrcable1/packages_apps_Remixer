@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Säilytä"</string>
     <string name="charge_report_battery">"Akku"</string>
     <string name="charge_report_temp">"Lämpötila"</string>
-    <string name="charge_report_time">"Aika"</string>
     <string name="charge_report_title">Latausraportit</string>
     <string name="charge_report_summary">Yhteenveto jokaisesta latauksesta, kun irrotat laturin</string>
     <string name="charge_report_min_title">Vain jos se lisäsi vähintään</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Huippu</string>
     <string name="charge_report_average">Keskiarvo</string>
     <string name="charge_report_max_temp">Enimmäislämpötila</string>
-    <string name="charge_report_charger">Laturi</string>
-    <string name="charge_report_started">Alkoi</string>
     <string name="charge_report_wired">Langallinen</string>
     <string name="charge_report_wireless">Langaton</string>
     <string name="charge_report_dock">Telakka</string>

@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"ጠብቅ"</string>
     <string name="charge_report_battery">"ባትሪ"</string>
     <string name="charge_report_temp">"የሙቀት መጠን"</string>
-    <string name="charge_report_time">"ሰዓት"</string>
     <string name="charge_report_title">የመሙያ ሪፖርቶች</string>
     <string name="charge_report_summary">ቻርጀሩ ሲነቀል የእያንዳንዱ ቻርጅ ማጠቃለያ</string>
     <string name="charge_report_min_title">ቢያንስ ከጨመረ ብቻ</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">ከፍተኛ</string>
     <string name="charge_report_average">አማካይ</string>
     <string name="charge_report_max_temp">ከፍተኛ ሙቀት</string>
-    <string name="charge_report_charger">ቻርጀር</string>
-    <string name="charge_report_started">የጀመረበት</string>
     <string name="charge_report_wired">በገመድ</string>
     <string name="charge_report_wireless">ያለ ገመድ</string>
     <string name="charge_report_dock">ዶክ</string>

@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"مواصلة"</string>
     <string name="charge_report_battery">"البطارية"</string>
     <string name="charge_report_temp">"درجة الحرارة"</string>
-    <string name="charge_report_time">"الوقت"</string>
     <string name="charge_report_title">تقارير الشحن</string>
     <string name="charge_report_summary">ملخص لكل عملية شحن عند فصل الشاحن</string>
     <string name="charge_report_min_title">فقط إن أضاف على الأقل</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">الذروة</string>
     <string name="charge_report_average">المتوسط</string>
     <string name="charge_report_max_temp">أعلى حرارة</string>
-    <string name="charge_report_charger">الشاحن</string>
-    <string name="charge_report_started">بدأ عند</string>
     <string name="charge_report_wired">سلكي</string>
     <string name="charge_report_wireless">لاسلكي</string>
     <string name="charge_report_dock">القاعدة</string>

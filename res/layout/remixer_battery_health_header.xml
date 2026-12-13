@@ -3,88 +3,80 @@
      SPDX-FileCopyrightText: The Resurrected Remix Project
      SPDX-License-Identifier: Apache-2.0
 -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingHorizontal="16dp"
-    android:paddingTop="12dp"
-    android:paddingBottom="8dp">
+    android:orientation="vertical">
 
-    <LinearLayout
-        android:id="@+id/battery_health_card"
+    <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="18dp">
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="8dp"
+        android:text="@string/charge_report_battery"
+        android:textColor="?android:attr/textColorSecondary"
+        android:textFontWeight="600"
+        android:textSize="13sp" />
 
-        <TextView
-            android:id="@+id/battery_health_heading"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/charge_report_health_title"
-            android:textSize="13sp" />
+    <LinearLayout
+        android:id="@+id/health_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:orientation="vertical"
+        android:padding="16dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:baselineAligned="false"
+            android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                android:paddingEnd="8dp">
-
-                <TextView
-                    android:id="@+id/battery_health_percent_value"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFeatureSettings="tnum"
-                    android:textSize="26sp" />
-
-                <TextView
-                    android:id="@+id/battery_health_percent_label"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="@string/charge_report_health_capacity"
-                    android:textSize="12sp" />
-            </LinearLayout>
+            <com.resurrection.settings.chargereport.HealthRingView
+                android:id="@+id/health_ring"
+                android:layout_width="76dp"
+                android:layout_height="76dp" />
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
                 android:layout_weight="1"
-                android:orientation="vertical"
-                android:paddingHorizontal="8dp">
+                android:orientation="vertical">
 
                 <TextView
-                    android:id="@+id/battery_health_cycles_value"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFeatureSettings="tnum"
-                    android:textSize="26sp" />
+                    android:text="@string/charge_report_health_title"
+                    android:textColor="?android:attr/textColorPrimary"
+                    android:textFontWeight="600"
+                    android:textSize="15sp" />
 
                 <TextView
-                    android:id="@+id/battery_health_cycles_label"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="@string/charge_report_health_cycles"
+                    android:layout_marginTop="3dp"
+                    android:text="@string/charge_report_health_source"
+                    android:textColor="?android:attr/textColorSecondary"
                     android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/battery_health_detail"
+        <LinearLayout
+            android:id="@+id/health_tiles"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:fontFeatureSettings="tnum"
-            android:textSize="12sp"
-            android:visibility="gone" />
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:lineSpacingMultiplier="1.15"
+            android:text="@string/charge_report_health_note"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="12sp" />
     </LinearLayout>
-</FrameLayout>
+</LinearLayout>

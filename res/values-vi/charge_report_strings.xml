@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Giữ"</string>
     <string name="charge_report_battery">"Pin"</string>
     <string name="charge_report_temp">"Nhiệt độ"</string>
-    <string name="charge_report_time">"Thời gian"</string>
     <string name="charge_report_title">Báo cáo sạc</string>
     <string name="charge_report_summary">Tóm tắt mỗi lần sạc khi bạn rút sạc</string>
     <string name="charge_report_min_title">Chỉ khi đã thêm ít nhất</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Cao nhất</string>
     <string name="charge_report_average">Trung bình</string>
     <string name="charge_report_max_temp">Nhiệt độ tối đa</string>
-    <string name="charge_report_charger">Bộ sạc</string>
-    <string name="charge_report_started">Bắt đầu lúc</string>
     <string name="charge_report_wired">Có dây</string>
     <string name="charge_report_wireless">Không dây</string>
     <string name="charge_report_dock">Đế sạc</string>

@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"שמירה"</string>
     <string name="charge_report_battery">"סוללה"</string>
     <string name="charge_report_temp">"טמפרטורה"</string>
-    <string name="charge_report_time">"שעה"</string>
     <string name="charge_report_title">דוחות טעינה</string>
     <string name="charge_report_summary">סיכום של כל טעינה כשמנתקים את המטען</string>
     <string name="charge_report_min_title">רק אם נוספו לפחות</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">שיא</string>
     <string name="charge_report_average">ממוצע</string>
     <string name="charge_report_max_temp">טמפרטורה מקסימלית</string>
-    <string name="charge_report_charger">מטען</string>
-    <string name="charge_report_started">התחיל ב</string>
     <string name="charge_report_wired">חוטית</string>
     <string name="charge_report_wireless">אלחוטית</string>
     <string name="charge_report_dock">עגינה</string>

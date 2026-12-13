@@ -3,5 +3,4 @@
     <string name="charge_report_keep_title">Caltener</string>
     <string name="charge_report_battery">Batería</string>
     <string name="charge_report_temp">Temperatura</string>
-    <string name="charge_report_time">Hora</string>
 </resources>

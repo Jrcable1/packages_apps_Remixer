@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Paturēt"</string>
     <string name="charge_report_battery">"Akumulators"</string>
     <string name="charge_report_temp">"Temperatūra"</string>
-    <string name="charge_report_time">"Laiks"</string>
     <string name="charge_report_title">Uzlādes pārskati</string>
     <string name="charge_report_summary">Katras uzlādes kopsavilkums, kad atvienojat</string>
     <string name="charge_report_min_title">Tikai tad, ja tas pievienoja vismaz</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Maksimums</string>
     <string name="charge_report_average">Vidēji</string>
     <string name="charge_report_max_temp">Maks. temperatūra</string>
-    <string name="charge_report_charger">Lādētājs</string>
-    <string name="charge_report_started">Sākās plkst.</string>
     <string name="charge_report_wired">Ar vadu</string>
     <string name="charge_report_wireless">Bezvadu</string>
     <string name="charge_report_dock">Dokstacija</string>

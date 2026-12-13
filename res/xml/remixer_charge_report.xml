@@ -7,60 +7,26 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/charge_report_title">
 
+    <com.resurrection.settings.chargereport.ChargeCardPreference
+        android:key="charge_report_stage"
+        app:layout="@layout/remixer_charge_stage" />
+
+    <com.resurrection.settings.chargereport.ChargeCardPreference
+        android:key="charge_report_deck"
+        app:layout="@layout/remixer_charge_deck" />
+
+    <com.resurrection.settings.chargereport.ChargeCardPreference
+        android:key="charge_report_options"
+        app:layout="@layout/remixer_charge_options" />
+
     <com.resurrection.settings.chargereport.BatteryHealthPreference
-        android:key="charge_report_health"
-        android:selectable="false" />
+        android:key="charge_report_health" />
 
-    <PreferenceCategory
-        android:key="charge_report_soc_limit_category"
-        android:title="@string/charge_report_soc_limit_category">
+    <com.resurrection.settings.chargereport.ChargeCardPreference
+        android:key="charge_report_limit"
+        app:layout="@layout/remixer_charge_limit" />
 
-        <lineageos.preference.SystemSettingSwitchPreference
-            android:key="rr_charge_soc_limit_enabled"
-            android:title="@string/charge_report_soc_limit_enabled_title"
-            android:summary="@string/charge_report_soc_limit_enabled_summary"
-            android:defaultValue="false" />
-
-        <com.resurrection.settings.preferences.SystemSettingSeekBarPreference
-            android:key="rr_charge_soc_limit"
-            android:title="@string/charge_report_soc_limit_title"
-            android:defaultValue="100"
-            android:max="100"
-            app:min="70"
-            app:seekBarIncrement="10"
-            app:showSeekBarValue="true"
-            app:valueFormat="@string/charge_report_soc_limit_value"
-            android:dependency="rr_charge_soc_limit_enabled" />
-    </PreferenceCategory>
-
-    <lineageos.preference.SystemSettingMainSwitchPreference
-        android:key="charge_report"
-        android:title="@string/charge_report_title"
-        android:summary="@string/charge_report_summary"
-        android:defaultValue="true" />
-
-    <com.resurrection.settings.preferences.SystemSettingListPreference
-        android:key="charge_report_min"
-        android:title="@string/charge_report_min_title"
-        android:entries="@array/charge_report_min_entries"
-        android:entryValues="@array/charge_report_min_values"
-        android:summary="%s"
-        android:defaultValue="10"
-        android:dependency="charge_report" />
-
-    <com.resurrection.settings.preferences.SystemSettingListPreference
-        android:key="charge_report_keep"
-        android:title="@string/charge_report_keep_title"
-        android:entries="@array/charge_report_keep_entries"
-        android:entryValues="@array/charge_report_keep_values"
-        android:summary="%s"
-        android:defaultValue="7" />
-
-    <PreferenceCategory
-        android:key="charge_report_history_list" />
-
-    <com.android.settingslib.widget.FooterPreference
+    <com.resurrection.settings.chargereport.ChargeCardPreference
         android:key="charge_report_footer"
-        android:title="@string/charge_report_footer"
-        android:selectable="false" />
+        app:layout="@layout/remixer_charge_footer" />
 </PreferenceScreen>

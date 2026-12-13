@@ -2,7 +2,6 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="charge_report_battery">"বেটাৰী"</string>
     <string name="charge_report_temp">"উষ্ণতা"</string>
-    <string name="charge_report_time">"সময়"</string>
     <string name="charge_report_title">চাৰ্জৰ প্ৰতিবেদন</string>
     <string name="charge_report_summary">আনপ্লাগ কৰাৰ সময়ত প্ৰতিটো চাৰ্জৰ সাৰাংশ</string>
     <string name="charge_report_min_title">কেৱল যদি ইয়ে অন্ততঃ যোগ কৰে</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">শীৰ্ষ</string>
     <string name="charge_report_average">গড়</string>
     <string name="charge_report_max_temp">সৰ্বাধিক তাপমাত্ৰা</string>
-    <string name="charge_report_charger">চাৰ্জাৰ</string>
-    <string name="charge_report_started">আৰম্ভ হৈছিল</string>
     <string name="charge_report_wired">তাৰযুক্ত</string>
     <string name="charge_report_wireless">তাৰবিহীন</string>
     <string name="charge_report_dock">ডক</string>

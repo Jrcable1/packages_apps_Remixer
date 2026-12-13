@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Manter"</string>
     <string name="charge_report_battery">"Bateria"</string>
     <string name="charge_report_temp">"Temperatura"</string>
-    <string name="charge_report_time">"Hora"</string>
     <string name="charge_report_title">Relatórios de carga</string>
     <string name="charge_report_summary">Um resumo de cada carga ao desconectar</string>
     <string name="charge_report_min_title">Só se adicionou pelo menos</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Pico</string>
     <string name="charge_report_average">Média</string>
     <string name="charge_report_max_temp">Temp. máx.</string>
-    <string name="charge_report_charger">Carregador</string>
-    <string name="charge_report_started">Começou em</string>
     <string name="charge_report_wired">Com fio</string>
     <string name="charge_report_wireless">Sem fio</string>
     <string name="charge_report_dock">Base</string>

@@ -5,21 +5,19 @@
 package com.resurrection.settings.chargereport;
 
 import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.os.UserHandle;
 import android.provider.Settings;
 import android.text.format.DateFormat;
 import android.text.format.DateUtils;
-import android.util.TypedValue;
-import android.view.Gravity;
-import android.widget.GridLayout;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.CompoundButton;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-
-import androidx.appcompat.app.AlertDialog;
-import androidx.preference.Preference;
-import androidx.preference.PreferenceCategory;
 
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.internal.rr.BypassChargeController;
@@ -28,107 +26,324 @@ import com.android.settings.SettingsPreferenceFragment;
 import com.android.settingslib.utils.ThreadUtils;
 
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
 
-/** Charge report options and the recent charges, which SystemUI records. */
+/** Charge reports: the chosen charge on a stage, the recent ones in a deck, then the options. */
 public class ChargeReportSettings extends SettingsPreferenceFragment {
-    private static final String KEY_HISTORY = "charge_report_history";
+    private static final String KEY_ENABLED = "charge_report";
+    private static final String KEY_MIN = "charge_report_min";
     private static final String KEY_KEEP = "charge_report_keep";
-    private static final String KEY_HEALTH = "charge_report_health";
-    private static final String KEY_SOC_LIMIT_CATEGORY = "charge_report_soc_limit_category";
-    /** From the report notification: the charge to open. */
+    private static final String KEY_HISTORY = "charge_report_history";
     private static final String EXTRA_START = "charge_report_start";
+    private static final int[] MINIMUMS = {5, 10, 20};
+    private static final int[] KEEPS = {3, 7, 14, 30};
+    private static final int[] LIMITS = {70, 80, 90};
 
+    private final List<ChargeSession> mSessions = new ArrayList<>();
+    private ChargeCardPreference mStage;
+    private ChargeCardPreference mDeck;
+    private ChargeCardPreference mOptions;
+    private ChargeCardPreference mLimit;
     private BatteryHealthPreference mHealth;
+    private ChargeUi.Palette mPalette;
+    private ChargeSession mSelected;
+    private int mScrub = -1;
     private long mOpenStart;
 
     @Override
     public void onCreate(Bundle icicle) {
         super.onCreate(icicle);
         addPreferencesFromResource(R.xml.remixer_charge_report);
-        final Context context = getPrefContext();
-        mHealth = findPreference(KEY_HEALTH);
-        if (!BypassChargeController.isSupported(context)) {
-            removePreference(KEY_SOC_LIMIT_CATEGORY);
+        mStage = findPreference("charge_report_stage");
+        mDeck = findPreference("charge_report_deck");
+        mOptions = findPreference("charge_report_options");
+        mHealth = findPreference("charge_report_health");
+        mLimit = findPreference("charge_report_limit");
+        mStage.setBinder(this::bindStage);
+        mDeck.setBinder(this::bindDeck);
+        mOptions.setBinder(this::bindOptions);
+        if (BypassChargeController.isSupported(getPrefContext())) {
+            mLimit.setBinder(this::bindLimit);
+        } else {
+            getPreferenceScreen().removePreference(mLimit);
+            mLimit = null;
         }
         if (icicle == null && getActivity() != null && getActivity().getIntent() != null) {
             mOpenStart = getActivity().getIntent().getLongExtra(EXTRA_START, 0);
         }
-        findPreference(KEY_KEEP).setOnPreferenceChangeListener((p, value) -> {
-            getView().post(this::fill);
-            return true;
-        });
     }
 
     @Override
     public void onResume() {
         super.onResume();
+        mPalette = null;
         refreshHealth();
-        fill();
+        load();
+    }
+
+    private ChargeUi.Palette palette() {
+        if (mPalette == null) {
+            mPalette = new ChargeUi.Palette(getPrefContext());
+        }
+        return mPalette;
+    }
+
+    private int system(String key, int def) {
+        return Settings.System.getIntForUser(getContentResolver(), key, def,
+                UserHandle.USER_CURRENT);
+    }
+
+    private void put(String key, int value) {
+        Settings.System.putIntForUser(getContentResolver(), key, value, UserHandle.USER_CURRENT);
     }
 
     private void refreshHealth() {
-        if (mHealth == null) {
-            return;
-        }
         final Context appContext = requireContext().getApplicationContext();
         ThreadUtils.postOnBackgroundThread(() -> {
             final BatteryHealthPreference.Snapshot snapshot =
                     BatteryHealthPreference.readSnapshot(appContext);
             ThreadUtils.postOnMainThread(() -> {
-                if (mHealth != null && isAdded()) {
-                    mHealth.setMetrics(snapshot.health, snapshot.cycles, snapshot.detail);
+                if (isAdded()) {
+                    mHealth.setSnapshot(snapshot);
                 }
             });
         });
     }
 
-    private void fill() {
-        PreferenceCategory history = findPreference("charge_report_history_list");
-        history.removeAll();
-        int keep = Settings.System.getIntForUser(getContentResolver(), KEY_KEEP, 7,
-                UserHandle.USER_CURRENT);
-        history.setTitle(getString(R.string.charge_report_history_days, keep));
-        JSONArray sessions;
+    private void load() {
+        long cutoff = System.currentTimeMillis()
+                - system(KEY_KEEP, 7) * DateUtils.DAY_IN_MILLIS;
+        mSessions.clear();
         try {
             String json = Settings.System.getStringForUser(getContentResolver(), KEY_HISTORY,
                     UserHandle.USER_CURRENT);
-            sessions = new JSONArray(json != null ? json : "[]");
-        } catch (Exception e) {
-            sessions = new JSONArray();
+            JSONArray all = new JSONArray(json != null ? json : "[]");
+            for (int i = 0; i < all.length(); i++) {
+                JSONObject session = all.optJSONObject(i);
+                if (session != null && session.optLong("start") >= cutoff) {
+                    mSessions.add(new ChargeSession(session));
+                }
+            }
+        } catch (JSONException e) {
+            mSessions.clear();
         }
-        long cutoff = System.currentTimeMillis() - keep * DateUtils.DAY_IN_MILLIS;
-        int shown = 0;
-        for (int i = 0; i < sessions.length(); i++) {
-            JSONObject s = sessions.optJSONObject(i);
-            if (s == null || s.optLong("start") < cutoff) continue;
-            ChargeReportPreference row = new ChargeReportPreference(getPrefContext());
-            row.setCurve(s.optJSONArray("curve"));
-            row.setTitle(when(getContext(), s.optLong("start")));
-            row.setSummary(getString(R.string.charge_report_row,
-                    s.optInt("to") - s.optInt("from"), duration(s.optLong("minutes")),
-                    s.optDouble("peak")));
-            row.setOnPreferenceClickListener(p -> {
-                showDetail(s);
-                return true;
-            });
-            history.addPreference(row);
-            shown++;
-            if (mOpenStart != 0 && s.optLong("start") == mOpenStart) {
-                mOpenStart = 0;
-                showDetail(s);
+        long wanted = mOpenStart != 0 ? mOpenStart : mSelected != null ? mSelected.start : 0;
+        mOpenStart = 0;
+        ChargeSession pick = mSessions.isEmpty() ? null : mSessions.get(0);
+        for (ChargeSession session : mSessions) {
+            if (session.start == wanted) {
+                pick = session;
+                break;
             }
         }
-        if (shown == 0) {
-            Preference empty = new Preference(getPrefContext());
-            empty.setSelectable(false);
-            empty.setSummary(R.string.charge_report_empty);
-            history.addPreference(empty);
+        if (pick == null || mSelected == null || pick.start != mSelected.start) {
+            mScrub = -1;
         }
+        mSelected = pick;
+        mDeck.setVisible(!mSessions.isEmpty());
+        mStage.refresh();
+        mDeck.refresh();
+        mOptions.refresh();
+    }
+
+    private void select(ChargeSession session) {
+        if (session == mSelected) {
+            return;
+        }
+        mSelected = session;
+        mScrub = -1;
+        mStage.refresh();
+        mDeck.refresh();
+    }
+
+    private void bindStage(View root) {
+        Context context = root.getContext();
+        ChargeUi.Palette p = palette();
+        ChargeSession s = mSelected;
+        root.findViewById(R.id.stage).setBackground(ChargeUi.stage(context, p));
+        root.findViewById(R.id.stage_report).setVisibility(s != null ? View.VISIBLE : View.GONE);
+        root.findViewById(R.id.stage_empty).setVisibility(s != null ? View.GONE : View.VISIBLE);
+        if (s == null) {
+            ((ImageView) root.findViewById(R.id.stage_empty_icon)).setImageTintList(
+                    ColorStateList.valueOf(p.accent));
+            text(root, R.id.stage_empty_hint,
+                    getString(R.string.charge_report_empty_hint, system(KEY_MIN, 10)));
+            return;
+        }
+        text(root, R.id.stage_day, when(context, s.start));
+        TextView charger = root.findViewById(R.id.stage_charger);
+        String name = charger(s.plugged);
+        charger.setVisibility(name != null ? View.VISIBLE : View.GONE);
+        charger.setText(name);
+        charger.setBackground(ChargeUi.outline(context, 0x4DFFFFFF, 12));
+        text(root, R.id.stage_from, getString(R.string.charge_report_percent, s.from));
+        text(root, R.id.stage_to, getString(R.string.charge_report_percent, s.to));
+        text(root, R.id.stage_sub, s.idle
+                ? getString(R.string.charge_report_full_in, duration(s.chargeMinutes),
+                        duration(s.minutes))
+                : getString(R.string.charge_report_charged_in, duration(s.minutes)));
+        ChargeChartView chart = root.findViewById(R.id.stage_chart);
+        chart.setSession(s, p, mScrub);
+        chart.setOnScrubListener(index -> {
+            mScrub = index;
+            bindReadout(root, s);
+        });
+        root.findViewById(R.id.stage_readout).setBackground(
+                ChargeUi.round(context, 0x12FFFFFF, 14));
+        bindReadout(root, s);
+        ChargeUi.tiles(root.findViewById(R.id.stage_tiles), new CharSequence[] {
+                getString(R.string.charge_report_added),
+                getString(R.string.charge_report_peak),
+                getString(R.string.charge_report_average),
+                getString(R.string.charge_report_max_temp)
+        }, new CharSequence[] {
+                getString(R.string.charge_report_added_value, s.to - s.from),
+                getString(R.string.charge_report_watts_value, s.peak),
+                getString(R.string.charge_report_watts_value, s.average),
+                getString(R.string.charge_report_temp_value, s.temp)
+        }, 0x12FFFFFF, 0xB8FFFFFF, Color.WHITE, 14, 8);
+    }
+
+    private void bindReadout(View root, ChargeSession s) {
+        ChargeUi.Palette p = palette();
+        boolean reading = mScrub >= 0 && mScrub < s.real;
+        root.findViewById(R.id.stage_hint).setVisibility(reading ? View.GONE : View.VISIBLE);
+        for (int id : new int[] {R.id.stage_time, R.id.stage_watts, R.id.stage_level,
+                R.id.stage_temp}) {
+            root.findViewById(id).setVisibility(reading ? View.VISIBLE : View.GONE);
+        }
+        if (!reading) {
+            return;
+        }
+        double[] point = s.points[mScrub];
+        text(root, R.id.stage_time, minutes(point[0]));
+        ChargeUi.dot(root.findViewById(R.id.stage_watts),
+                getString(R.string.charge_report_watts_value, point[1]), p.accent);
+        ChargeUi.dot(root.findViewById(R.id.stage_level),
+                getString(R.string.charge_report_percent, (int) Math.round(point[2])), p.level);
+        ChargeUi.dot(root.findViewById(R.id.stage_temp),
+                getString(R.string.charge_report_temp_value, point[3]), p.temp);
+    }
+
+    private void bindDeck(View root) {
+        Context context = root.getContext();
+        ChargeUi.Palette p = palette();
+        text(root, R.id.deck_title,
+                getString(R.string.charge_report_history_days, system(KEY_KEEP, 7)));
+        text(root, R.id.deck_count, getResources().getQuantityString(
+                R.plurals.charge_report_count, mSessions.size(), mSessions.size()));
+        LinearLayout cards = root.findViewById(R.id.deck_cards);
+        cards.removeAllViews();
+        double peak = 0;
+        for (ChargeSession s : mSessions) {
+            peak = Math.max(peak, s.peak);
+        }
+        LayoutInflater inflater = LayoutInflater.from(context);
+        for (int i = 0; i < mSessions.size(); i++) {
+            ChargeSession s = mSessions.get(i);
+            boolean on = s == mSelected;
+            View card = inflater.inflate(R.layout.remixer_charge_deck_card, cards, false);
+            card.setBackground(ChargeUi.pressable(context,
+                    on ? ChargeUi.alpha(p.primary, 0.2f) : p.card,
+                    on ? p.primary : Color.TRANSPARENT, 2, 18, p.ink));
+            card.setSelected(on);
+            card.setContentDescription(getString(R.string.charge_report_card_desc,
+                    when(context, s.start), s.from, s.to));
+            text(card, R.id.card_day, shortWhen(context, s.start));
+            text(card, R.id.card_added, getString(R.string.charge_report_added_value,
+                    s.to - s.from));
+            text(card, R.id.card_time, s.idle
+                    ? getString(R.string.charge_report_to_full, duration(s.chargeMinutes))
+                    : duration(s.minutes));
+            ((ChargeSparkView) card.findViewById(R.id.card_spark)).set(s, peak,
+                    on ? p.primary : p.outline,
+                    ChargeUi.alpha(on ? p.primary : p.outline, on ? 0.16f : 0.12f));
+            card.setOnClickListener(v -> select(s));
+            LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) card.getLayoutParams();
+            lp.setMarginEnd(i == mSessions.size() - 1 ? 0 : Math.round(ChargeUi.dp(context, 10)));
+            cards.addView(card, lp);
+        }
+    }
+
+    private void bindOptions(View root) {
+        Context context = root.getContext();
+        ChargeUi.Palette p = palette();
+        root.findViewById(R.id.options_card).setBackground(ChargeUi.round(context, p.card, 22));
+        root.findViewById(R.id.options_divider).setBackgroundColor(p.divider);
+        boolean on = system(KEY_ENABLED, 1) == 1;
+        CompoundButton toggle = root.findViewById(R.id.options_switch);
+        toggle.setOnCheckedChangeListener(null);
+        toggle.setChecked(on);
+        toggle.setOnCheckedChangeListener((button, checked) -> {
+            put(KEY_ENABLED, checked ? 1 : 0);
+            mOptions.refresh();
+        });
+        root.findViewById(R.id.options_row).setOnClickListener(v -> toggle.toggle());
+        root.findViewById(R.id.options_min_group).setAlpha(on ? 1f : 0.4f);
+        ((ChipRow) root.findViewById(R.id.options_min)).setChips(
+                getResources().getTextArray(R.array.charge_report_min_entries),
+                indexOf(MINIMUMS, system(KEY_MIN, 10)), on, 14, p, index -> {
+                    put(KEY_MIN, MINIMUMS[index]);
+                    mOptions.refresh();
+                    mStage.refresh();
+                });
+        ((ChipRow) root.findViewById(R.id.options_keep)).setChips(
+                getResources().getTextArray(R.array.charge_report_keep_entries),
+                indexOf(KEEPS, system(KEY_KEEP, 7)), true, 12, p, index -> {
+                    put(KEY_KEEP, KEEPS[index]);
+                    load();
+                });
+    }
+
+    private void bindLimit(View root) {
+        Context context = root.getContext();
+        ChargeUi.Palette p = palette();
+        root.findViewById(R.id.limit_card).setBackground(ChargeUi.round(context, p.card, 22));
+        root.findViewById(R.id.limit_divider).setBackgroundColor(p.divider);
+        boolean on = BypassChargeController.isSocLimitEnabled(context);
+        int limit = indexOf(LIMITS, BypassChargeController.getSocLimit(context));
+        CompoundButton toggle = root.findViewById(R.id.limit_switch);
+        toggle.setOnCheckedChangeListener(null);
+        toggle.setChecked(on);
+        toggle.setOnCheckedChangeListener((button, checked) -> {
+            if (checked && limit < 0) {
+                put(BypassChargeController.KEY_SOC_LIMIT, 80);
+            }
+            put(BypassChargeController.KEY_SOC_LIMIT_ENABLED, checked ? 1 : 0);
+            mLimit.refresh();
+        });
+        root.findViewById(R.id.limit_row).setOnClickListener(v -> toggle.toggle());
+        root.findViewById(R.id.limit_group).setAlpha(on ? 1f : 0.4f);
+        CharSequence[] labels = new CharSequence[LIMITS.length];
+        for (int i = 0; i < LIMITS.length; i++) {
+            labels[i] = getString(R.string.charge_report_soc_limit_value, LIMITS[i]);
+        }
+        ((ChipRow) root.findViewById(R.id.limit_chips)).setChips(labels,
+                limit >= 0 || on ? limit : 1, on, 14, p, index -> {
+                    put(BypassChargeController.KEY_SOC_LIMIT, LIMITS[index]);
+                    mLimit.refresh();
+                });
+    }
+
+    private static int indexOf(int[] values, int value) {
+        for (int i = 0; i < values.length; i++) {
+            if (values[i] == value) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    private static void text(View root, int id, CharSequence value) {
+        ((TextView) root.findViewById(id)).setText(value);
     }
 
     /** "Today, 10:34", "Yesterday, 23:40" or "Friday, 18:12". */
@@ -144,10 +359,25 @@ public class ChargeReportSettings extends SettingsPreferenceFragment {
         return context.getString(R.string.charge_report_day_time, day, time);
     }
 
+    private static String shortWhen(Context context, long start) {
+        String skeleton = DateFormat.is24HourFormat(context) ? "EEEHm" : "EEEhm";
+        return DateFormat.format(DateFormat.getBestDateTimePattern(Locale.getDefault(),
+                skeleton), start).toString();
+    }
+
     private String duration(long minutes) {
         return minutes >= 60
                 ? getString(R.string.charge_report_hours, minutes / 60, minutes % 60)
                 : getString(R.string.charge_report_minutes, minutes);
+    }
+
+    private String minutes(double seconds) {
+        if (seconds % 60 == 0) {
+            return getString(R.string.charge_report_minutes, (long) (seconds / 60));
+        }
+        NumberFormat format = NumberFormat.getNumberInstance();
+        format.setMaximumFractionDigits(1);
+        return getString(R.string.charge_report_minutes_text, format.format(seconds / 60));
     }
 
     private String charger(int plugged) {
@@ -158,104 +388,6 @@ public class ChargeReportSettings extends SettingsPreferenceFragment {
             case 8: return getString(R.string.charge_report_dock);
             default: return null;
         }
-    }
-
-    private void showDetail(JSONObject s) {
-        Context context = getPrefContext();
-        int pad = dp(24);
-        LinearLayout box = new LinearLayout(context);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(pad, dp(4), pad, 0);
-
-        String charger = charger(s.optInt("plugged"));
-        TextView sub = text(context, (charger != null ? charger + " · " : "")
-                + getString(R.string.charge_report_range, s.optInt("from"), s.optInt("to")),
-                14, true);
-        box.addView(sub);
-
-        ChargeCurveView chart = new ChargeCurveView(context, null);
-        chart.setShowTemperature(true);
-        chart.setCurve(s.optJSONArray("curve"));
-        LinearLayout.LayoutParams chartLp = new LinearLayout.LayoutParams(-1, dp(160));
-        chartLp.topMargin = dp(16);
-        box.addView(chart, chartLp);
-
-        LinearLayout legend = new LinearLayout(context);
-        legend.setGravity(Gravity.CENTER_VERTICAL);
-        legend.setPadding(0, dp(10), 0, dp(6));
-        legend.addView(key(context, ChargeCurveView.wattsColor(context),
-                R.string.charge_report_watts));
-        legend.addView(key(context, ChargeCurveView.levelColor(context),
-                R.string.charge_report_battery));
-        legend.addView(key(context, ChargeCurveView.TEMP_COLOR, R.string.charge_report_temp));
-        box.addView(legend);
-
-        GridLayout grid = new GridLayout(context);
-        grid.setColumnCount(3);
-        stat(grid, R.string.charge_report_added, "+" + (s.optInt("to") - s.optInt("from")) + "%");
-        stat(grid, R.string.charge_report_time, duration(s.optLong("minutes")));
-        stat(grid, R.string.charge_report_peak, String.format(Locale.getDefault(), "%.1f W",
-                s.optDouble("peak")));
-        stat(grid, R.string.charge_report_average, String.format(Locale.getDefault(), "%.1f W",
-                s.optDouble("avg")));
-        stat(grid, R.string.charge_report_max_temp, String.format(Locale.getDefault(), "%.0f °C",
-                s.optDouble("temp")));
-        stat(grid, charger != null ? R.string.charge_report_charger
-                : R.string.charge_report_started, charger != null ? charger
-                : s.optInt("from") + "%");
-        box.addView(grid, new LinearLayout.LayoutParams(-1, -2));
-
-        new AlertDialog.Builder(context)
-                .setTitle(when(context, s.optLong("start")))
-                .setView(box)
-                .setPositiveButton(android.R.string.ok, null)
-                .show();
-    }
-
-    private TextView text(Context context, String value, int sp, boolean secondary) {
-        TextView view = new TextView(context);
-        view.setText(value);
-        view.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
-        if (secondary) {
-            TypedValue tv = new TypedValue();
-            context.getTheme().resolveAttribute(android.R.attr.textColorSecondary, tv, true);
-            view.setTextColor(tv.resourceId != 0 ? context.getColorStateList(tv.resourceId)
-                    : android.content.res.ColorStateList.valueOf(tv.data));
-        }
-        return view;
-    }
-
-    private LinearLayout key(Context context, int color, int label) {
-        LinearLayout item = new LinearLayout(context);
-        item.setGravity(Gravity.CENTER_VERTICAL);
-        item.setPadding(0, 0, dp(14), 0);
-        android.view.View dot = new android.view.View(context);
-        GradientDrawable shape = new GradientDrawable();
-        shape.setShape(GradientDrawable.OVAL);
-        shape.setColor(color);
-        dot.setBackground(shape);
-        item.addView(dot, new LinearLayout.LayoutParams(dp(8), dp(8)));
-        TextView text = text(context, getString(label), 12, true);
-        text.setPadding(dp(6), 0, 0, 0);
-        item.addView(text);
-        return item;
-    }
-
-    private void stat(GridLayout grid, int label, String value) {
-        Context context = grid.getContext();
-        LinearLayout cell = new LinearLayout(context);
-        cell.setOrientation(LinearLayout.VERTICAL);
-        cell.setPadding(0, dp(10), dp(8), 0);
-        cell.addView(text(context, getString(label), 12, true));
-        cell.addView(text(context, value, 18, false));
-        GridLayout.LayoutParams lp = new GridLayout.LayoutParams(
-                GridLayout.spec(GridLayout.UNDEFINED), GridLayout.spec(GridLayout.UNDEFINED, 1f));
-        lp.width = 0;
-        grid.addView(cell, lp);
-    }
-
-    private int dp(int value) {
-        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
     @Override

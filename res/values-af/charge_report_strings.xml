@@ -2,7 +2,6 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="charge_report_keep_title">"Behou"</string>
     <string name="charge_report_temp">"Temperatuur"</string>
-    <string name="charge_report_time">"Tyd"</string>
     <string name="charge_report_title">Laaiverslae</string>
     <string name="charge_report_summary">\'n Opsomming van elke lading wanneer jy ontkoppel</string>
     <string name="charge_report_min_title">Slegs as dit ten minste bygevoeg het</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Piek</string>
     <string name="charge_report_average">Gemiddeld</string>
     <string name="charge_report_max_temp">Maks. temp.</string>
-    <string name="charge_report_charger">Laaier</string>
-    <string name="charge_report_started">Begin om</string>
     <string name="charge_report_wired">Bedraad</string>
     <string name="charge_report_wireless">Draadloos</string>
     <string name="charge_report_dock">Dok</string>

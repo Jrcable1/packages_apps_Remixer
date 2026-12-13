@@ -2,7 +2,6 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="charge_report_battery">"బ్యాటరీ"</string>
     <string name="charge_report_temp">"ఉష్ణోగ్రత"</string>
-    <string name="charge_report_time">"సమయం"</string>
     <string name="charge_report_title">ఛార్జ్ నివేదికలు</string>
     <string name="charge_report_summary">మీరు అన్‌ప్లగ్ చేసినప్పుడు ప్రతి ఛార్జ్ సారాంశం</string>
     <string name="charge_report_min_title">కనీసం ఇంత జోడిస్తేనే</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">గరిష్టం</string>
     <string name="charge_report_average">సగటు</string>
     <string name="charge_report_max_temp">గరిష్ట ఉష్ణోగ్రత</string>
-    <string name="charge_report_charger">ఛార్జర్</string>
-    <string name="charge_report_started">ప్రారంభ సమయం</string>
     <string name="charge_report_wired">వైర్డ్</string>
     <string name="charge_report_wireless">వైర్‌లెస్</string>
     <string name="charge_report_dock">డాక్</string>

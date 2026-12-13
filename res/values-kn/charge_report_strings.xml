@@ -2,7 +2,6 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="charge_report_battery">"ಬ್ಯಾಟರಿ"</string>
     <string name="charge_report_temp">"ತಾಪಮಾನ"</string>
-    <string name="charge_report_time">"ಸಮಯ"</string>
     <string name="charge_report_title">ಚಾರ್ಜ್ ವರದಿಗಳು</string>
     <string name="charge_report_summary">ನೀವು ಅನ್‌ಪ್ಲಗ್ ಮಾಡಿದಾಗ ಪ್ರತಿ ಚಾರ್ಜ್‌ನ ಸಾರಾಂಶ</string>
     <string name="charge_report_min_title">ಕನಿಷ್ಠ ಇಷ್ಟು ಸೇರಿಸಿದ್ದರೆ ಮಾತ್ರ</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">ಗರಿಷ್ಠ</string>
     <string name="charge_report_average">ಸರಾಸರಿ</string>
     <string name="charge_report_max_temp">ಗರಿಷ್ಠ ತಾಪಮಾನ</string>
-    <string name="charge_report_charger">ಚಾರ್ಜರ್</string>
-    <string name="charge_report_started">ಪ್ರಾರಂಭ ಸಮಯ</string>
     <string name="charge_report_wired">ವೈರ್ಡ್</string>
     <string name="charge_report_wireless">ವೈರ್‌ಲೆಸ್</string>
     <string name="charge_report_dock">ಡಾಕ್</string>

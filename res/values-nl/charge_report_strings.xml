@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Houden"</string>
     <string name="charge_report_battery">"Batterij"</string>
     <string name="charge_report_temp">"Temperatuur"</string>
-    <string name="charge_report_time">"Tijd"</string>
     <string name="charge_report_title">Oplaadrapporten</string>
     <string name="charge_report_summary">Een samenvatting van elke keer opladen wanneer je ontkoppelt</string>
     <string name="charge_report_min_title">Alleen als het minstens</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Piek</string>
     <string name="charge_report_average">Gemiddeld</string>
     <string name="charge_report_max_temp">Max. temp</string>
-    <string name="charge_report_charger">Lader</string>
-    <string name="charge_report_started">Gestart om</string>
     <string name="charge_report_wired">Bekabeld</string>
     <string name="charge_report_wireless">Draadloos</string>
     <string name="charge_report_dock">Dock</string>

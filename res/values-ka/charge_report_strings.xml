@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"შენარჩუნება"</string>
     <string name="charge_report_battery">"ბატარეა"</string>
     <string name="charge_report_temp">"ტემპერატურა"</string>
-    <string name="charge_report_time">"დრო"</string>
     <string name="charge_report_title">დატენვის ანგარიშები</string>
     <string name="charge_report_summary">თითოეული დამუხტვის შეჯამება გამოყოფისას</string>
     <string name="charge_report_min_title">მხოლოდ თუ დაამატა მინიმუმ</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">პიკი</string>
     <string name="charge_report_average">საშუალო</string>
     <string name="charge_report_max_temp">მაქს. ტემპერატურა</string>
-    <string name="charge_report_charger">დამტენი</string>
-    <string name="charge_report_started">დაიწყო</string>
     <string name="charge_report_wired">სადენიანი</string>
     <string name="charge_report_wireless">უსადენო</string>
     <string name="charge_report_dock">სადგური</string>

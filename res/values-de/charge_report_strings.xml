@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Beibehalten"</string>
     <string name="charge_report_battery">"Akku"</string>
     <string name="charge_report_temp">"Temperatur"</string>
-    <string name="charge_report_time">"Uhrzeit"</string>
     <string name="charge_report_title">Ladeberichte</string>
     <string name="charge_report_summary">Eine Zusammenfassung jeder Ladung beim Abstecken</string>
     <string name="charge_report_min_title">Nur wenn mindestens hinzugefügt</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Spitze</string>
     <string name="charge_report_average">Durchschnitt</string>
     <string name="charge_report_max_temp">Max. Temp.</string>
-    <string name="charge_report_charger">Ladegerät</string>
-    <string name="charge_report_started">Begonnen bei</string>
     <string name="charge_report_wired">Kabel</string>
     <string name="charge_report_wireless">Kabellos</string>
     <string name="charge_report_dock">Dock</string>

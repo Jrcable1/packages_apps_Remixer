@@ -2,7 +2,6 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="charge_report_battery">"ਬੈਟਰੀ"</string>
     <string name="charge_report_temp">"ਤਾਪਮਾਨ"</string>
-    <string name="charge_report_time">"ਸਮਾਂ"</string>
     <string name="charge_report_title">ਚਾਰਜ ਰਿਪੋਰਟਾਂ</string>
     <string name="charge_report_summary">ਹਰ ਚਾਰਜ ਦਾ ਸਾਰ ਜਦੋਂ ਤੁਸੀਂ ਅਨਪਲੱਗ ਕਰੋ</string>
     <string name="charge_report_min_title">ਸਿਰਫ਼ ਉਦੋਂ ਜੇ ਇਸ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ ਵਾਧਾ ਹੋਇਆ ਹੋਵੇ</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">ਸਿਖਰ</string>
     <string name="charge_report_average">ਔਸਤ</string>
     <string name="charge_report_max_temp">ਵੱਧ ਤੋਂ ਵੱਧ ਤਾਪਮਾਨ</string>
-    <string name="charge_report_charger">ਚਾਰਜਰ</string>
-    <string name="charge_report_started">ਸ਼ੁਰੂ ਹੋਇਆ</string>
     <string name="charge_report_wired">ਵਾਇਰਡ</string>
     <string name="charge_report_wireless">ਵਾਇਰਲੈੱਸ</string>
     <string name="charge_report_dock">ਡੌਕ</string>

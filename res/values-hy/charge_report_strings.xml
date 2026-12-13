@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Պահել"</string>
     <string name="charge_report_battery">"Մարտկոց"</string>
     <string name="charge_report_temp">"Ջերմաստիճան"</string>
-    <string name="charge_report_time">"Ժամ"</string>
     <string name="charge_report_title">Լիցքավորման հաշվետվություններ</string>
     <string name="charge_report_summary">Յուրաքանչյուր լիցքավորման ամփոփում, երբ անջատում եք</string>
     <string name="charge_report_min_title">Միայն եթե ավելացրել է առնվազն</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Գագաթնակետ</string>
     <string name="charge_report_average">Միջին</string>
     <string name="charge_report_max_temp">Առավելագույն ջերմաստիճան</string>
-    <string name="charge_report_charger">Լիցքավորիչ</string>
-    <string name="charge_report_started">Սկսվել է</string>
     <string name="charge_report_wired">Լարով</string>
     <string name="charge_report_wireless">Անլար</string>
     <string name="charge_report_dock">Դոկ</string>

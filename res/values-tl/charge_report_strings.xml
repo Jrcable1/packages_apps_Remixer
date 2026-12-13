@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Panatilihin"</string>
     <string name="charge_report_battery">"Baterya"</string>
     <string name="charge_report_temp">"Temperatura"</string>
-    <string name="charge_report_time">"Oras"</string>
     <string name="charge_report_title">Mga charge report</string>
     <string name="charge_report_summary">Buod ng bawat charge kapag tinanggal ang charger</string>
     <string name="charge_report_min_title">Ipakita lang kung nadagdagan ng kahit</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Pinakamataas</string>
     <string name="charge_report_average">Average</string>
     <string name="charge_report_max_temp">Pinakamataas na temp</string>
-    <string name="charge_report_charger">Charger</string>
-    <string name="charge_report_started">Nagsimula noong</string>
     <string name="charge_report_wired">Wired</string>
     <string name="charge_report_wireless">Wireless</string>
     <string name="charge_report_dock">Dock</string>

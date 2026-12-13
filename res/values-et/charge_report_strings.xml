@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Jäta alles"</string>
     <string name="charge_report_battery">"Aku"</string>
     <string name="charge_report_temp">"Temperatuur"</string>
-    <string name="charge_report_time">"Kellaaeg"</string>
     <string name="charge_report_title">Laadimisaruanded</string>
     <string name="charge_report_summary">Iga laadimise kokkuvõte lahtiühendamisel</string>
     <string name="charge_report_min_title">Ainult siis, kui see lisas vähemalt</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Tipp</string>
     <string name="charge_report_average">Keskmine</string>
     <string name="charge_report_max_temp">Maks temperatuur</string>
-    <string name="charge_report_charger">Laadija</string>
-    <string name="charge_report_started">Algas kell</string>
     <string name="charge_report_wired">Juhtmega</string>
     <string name="charge_report_wireless">Juhtmevaba</string>
     <string name="charge_report_dock">Dokk</string>

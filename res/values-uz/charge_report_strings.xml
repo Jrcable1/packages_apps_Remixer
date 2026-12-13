@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Saqlash"</string>
     <string name="charge_report_battery">"Batareya"</string>
     <string name="charge_report_temp">"Harorat"</string>
-    <string name="charge_report_time">"Vaqt"</string>
     <string name="charge_report_title">Zaryad hisobotlari</string>
     <string name="charge_report_summary">Zaryadsizlantirilganda har bir zaryad haqida qisqacha ma’lumot</string>
     <string name="charge_report_min_title">Faqat kamida shuncha qo\'shgan bo\'lsa</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Eng yuqori</string>
     <string name="charge_report_average">O\'rtacha</string>
     <string name="charge_report_max_temp">Maks harorat</string>
-    <string name="charge_report_charger">Zaryadlagich</string>
-    <string name="charge_report_started">Boshlangan vaqt</string>
     <string name="charge_report_wired">Simli</string>
     <string name="charge_report_wireless">Simsiz</string>
     <string name="charge_report_dock">Dok</string>

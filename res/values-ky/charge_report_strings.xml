@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Калтыруу"</string>
     <string name="charge_report_battery">"Батарея"</string>
     <string name="charge_report_temp">"Температура"</string>
-    <string name="charge_report_time">"Убакыт"</string>
     <string name="charge_report_title">Кубаттоо отчёттору</string>
     <string name="charge_report_summary">Ар бир кубаттоо аяктаганда кыскача маалымат</string>
     <string name="charge_report_min_title">Эгерде ал кеминде кошкон болсо гана</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Эң жогорку</string>
     <string name="charge_report_average">Орточо</string>
     <string name="charge_report_max_temp">Макс. температура</string>
-    <string name="charge_report_charger">Кубаттагыч</string>
-    <string name="charge_report_started">Башталды</string>
     <string name="charge_report_wired">Зым менен</string>
     <string name="charge_report_wireless">Зымсыз</string>
     <string name="charge_report_dock">Док</string>

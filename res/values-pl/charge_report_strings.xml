@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Zachowaj"</string>
     <string name="charge_report_battery">"Bateria"</string>
     <string name="charge_report_temp">"Temperatura"</string>
-    <string name="charge_report_time">"Godzina"</string>
     <string name="charge_report_wireless">Bezprzewodowo</string>
     <string name="charge_report_title">Raporty ładowania</string>
     <string name="charge_report_summary">Podsumowanie każdego ładowania po odłączeniu</string>
@@ -24,8 +23,6 @@
     <string name="charge_report_peak">Szczyt</string>
     <string name="charge_report_average">Średnia</string>
     <string name="charge_report_max_temp">Maks. temp.</string>
-    <string name="charge_report_charger">Ładowarka</string>
-    <string name="charge_report_started">Rozpoczęto o</string>
     <string name="charge_report_wired">Przewodowe</string>
     <string name="charge_report_dock">Stacja dokująca</string>
     <string name="charge_report_empty">Brak ładowań</string>

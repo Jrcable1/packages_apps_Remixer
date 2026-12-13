@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Halda"</string>
     <string name="charge_report_battery">"Rafhlaða"</string>
     <string name="charge_report_temp">"Hitastig"</string>
-    <string name="charge_report_time">"Tími"</string>
     <string name="charge_report_title">Hleðsluskýrslur</string>
     <string name="charge_report_summary">Yfirlit yfir hverja hleðslu þegar þú aftengir</string>
     <string name="charge_report_min_title">Aðeins ef hún bætti við að minnsta kosti</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Hámark</string>
     <string name="charge_report_average">Meðaltal</string>
     <string name="charge_report_max_temp">Hámarkshiti</string>
-    <string name="charge_report_charger">Hleðslutæki</string>
-    <string name="charge_report_started">Byrjaði kl.</string>
     <string name="charge_report_wired">Með snúru</string>
     <string name="charge_report_wireless">Þráðlaust</string>
     <string name="charge_report_dock">Hleðslustöð</string>

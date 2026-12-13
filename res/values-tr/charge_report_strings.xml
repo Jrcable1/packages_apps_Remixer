@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Sakla"</string>
     <string name="charge_report_battery">"Pil"</string>
     <string name="charge_report_temp">"Sıcaklık"</string>
-    <string name="charge_report_time">"Saat"</string>
     <string name="charge_report_wireless">Kablosuz</string>
     <string name="charge_report_title">Şarj raporları</string>
     <string name="charge_report_summary">Fişi çektiğinizde her şarjın özeti</string>
@@ -24,8 +23,6 @@
     <string name="charge_report_peak">Tepe</string>
     <string name="charge_report_average">Ortalama</string>
     <string name="charge_report_max_temp">En yüksek sıc.</string>
-    <string name="charge_report_charger">Şarj cihazı</string>
-    <string name="charge_report_started">Başlangıç</string>
     <string name="charge_report_wired">Kablolu</string>
     <string name="charge_report_dock">Yuva</string>
     <string name="charge_report_empty">Henüz şarj yok</string>

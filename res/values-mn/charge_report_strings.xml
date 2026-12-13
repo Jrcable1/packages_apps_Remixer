@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Байлгах"</string>
     <string name="charge_report_battery">"Батарей"</string>
     <string name="charge_report_temp">"Температур"</string>
-    <string name="charge_report_time">"Цаг"</string>
     <string name="charge_report_title">Цэнэглэлтийн тайлан</string>
     <string name="charge_report_summary">Салгах бүрт цэнэглэлтийн тойм</string>
     <string name="charge_report_min_title">Зөвхөн дор хаяж энэ хэмжээгээр нэмэгдсэн бол</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Дээд</string>
     <string name="charge_report_average">Дундаж</string>
     <string name="charge_report_max_temp">Дээд температур</string>
-    <string name="charge_report_charger">Цэнэглэгч</string>
-    <string name="charge_report_started">Эхэлсэн цаг</string>
     <string name="charge_report_wired">Утастай</string>
     <string name="charge_report_wireless">Утасгүй</string>
     <string name="charge_report_dock">Тавцан</string>

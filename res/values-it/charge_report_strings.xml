@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Conserva"</string>
     <string name="charge_report_battery">"Batteria"</string>
     <string name="charge_report_temp">"Temperatura"</string>
-    <string name="charge_report_time">"Ora"</string>
     <string name="charge_report_title">Report di ricarica</string>
     <string name="charge_report_summary">Un riepilogo di ogni ricarica quando lo scolleghi</string>
     <string name="charge_report_min_title">Solo se ha aggiunto almeno</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Picco</string>
     <string name="charge_report_average">Media</string>
     <string name="charge_report_max_temp">Temp. massima</string>
-    <string name="charge_report_charger">Caricatore</string>
-    <string name="charge_report_started">Iniziata alle</string>
     <string name="charge_report_wired">Cablata</string>
     <string name="charge_report_wireless">Wireless</string>
     <string name="charge_report_dock">Dock</string>

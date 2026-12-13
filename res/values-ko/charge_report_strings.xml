@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"유지"</string>
     <string name="charge_report_battery">"배터리"</string>
     <string name="charge_report_temp">"온도"</string>
-    <string name="charge_report_time">"시간"</string>
     <string name="charge_report_title">충전 기록</string>
     <string name="charge_report_summary">분리할 때마다 충전 요약 표시</string>
     <string name="charge_report_min_title">다음 값 이상 추가된 경우에만</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">최고</string>
     <string name="charge_report_average">평균</string>
     <string name="charge_report_max_temp">최고 온도</string>
-    <string name="charge_report_charger">충전기</string>
-    <string name="charge_report_started">시작 시각</string>
     <string name="charge_report_wired">유선</string>
     <string name="charge_report_wireless">무선</string>
     <string name="charge_report_dock">도크</string>

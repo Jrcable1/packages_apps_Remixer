@@ -3,5 +3,4 @@
     <string name="charge_report_keep_title">Ten</string>
     <string name="charge_report_battery">Batarie</string>
     <string name="charge_report_temp">Temperadure</string>
-    <string name="charge_report_time">Ore</string>
 </resources>

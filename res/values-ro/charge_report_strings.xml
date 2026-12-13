@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Păstrează"</string>
     <string name="charge_report_battery">"Baterie"</string>
     <string name="charge_report_temp">"Temperatură"</string>
-    <string name="charge_report_time">"Ora"</string>
     <string name="charge_report_title">Rapoarte de încărcare</string>
     <string name="charge_report_summary">Un rezumat al fiecărei încărcări la deconectare</string>
     <string name="charge_report_min_title">Doar dacă a adăugat cel puțin</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Vârf</string>
     <string name="charge_report_average">Medie</string>
     <string name="charge_report_max_temp">Temperatura maximă</string>
-    <string name="charge_report_charger">Încărcător</string>
-    <string name="charge_report_started">Început la</string>
     <string name="charge_report_wired">Cu fir</string>
     <string name="charge_report_wireless">Fără fir</string>
     <string name="charge_report_dock">Stație</string>

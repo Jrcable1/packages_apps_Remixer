@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Saxla"</string>
     <string name="charge_report_battery">"Batareya"</string>
     <string name="charge_report_temp">"Temperatur"</string>
-    <string name="charge_report_time">"Vaxt"</string>
     <string name="charge_report_title">Şarj hesabatları</string>
     <string name="charge_report_summary">Hər şarjın xülasəsi, cihazı çıxardığınızda</string>
     <string name="charge_report_min_title">Yalnız ən azı bu qədər əlavə etdikdə</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Pik</string>
     <string name="charge_report_average">Orta</string>
     <string name="charge_report_max_temp">Maks temperatur</string>
-    <string name="charge_report_charger">Şarj cihazı</string>
-    <string name="charge_report_started">Başlama vaxtı</string>
     <string name="charge_report_wired">Simli</string>
     <string name="charge_report_wireless">Simsiz</string>
     <string name="charge_report_dock">Yerləşdirmə</string>

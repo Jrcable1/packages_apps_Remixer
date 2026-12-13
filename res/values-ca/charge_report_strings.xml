@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Conserva"</string>
     <string name="charge_report_battery">"Bateria"</string>
     <string name="charge_report_temp">"Temperatura"</string>
-    <string name="charge_report_time">"Hora"</string>
     <string name="charge_report_title">Informes de càrrega</string>
     <string name="charge_report_summary">Un resum de cada càrrega en desconnectar</string>
     <string name="charge_report_min_title">Només si n\'ha afegit almenys</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Pic</string>
     <string name="charge_report_average">Mitjana</string>
     <string name="charge_report_max_temp">Temperatura màx.</string>
-    <string name="charge_report_charger">Carregador</string>
-    <string name="charge_report_started">Va començar a</string>
     <string name="charge_report_wired">Amb cable</string>
     <string name="charge_report_wireless">Sense fil</string>
     <string name="charge_report_dock">Base</string>

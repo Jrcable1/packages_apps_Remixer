@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Simpan"</string>
     <string name="charge_report_battery">"Baterai"</string>
     <string name="charge_report_temp">"Suhu"</string>
-    <string name="charge_report_time">"Waktu"</string>
     <string name="charge_report_wireless">Nirkabel</string>
     <string name="charge_report_title">Laporan pengisian daya</string>
     <string name="charge_report_summary">Ringkasan setiap pengisian daya saat dicabut</string>
@@ -24,8 +23,6 @@
     <string name="charge_report_peak">Puncak</string>
     <string name="charge_report_average">Rata-rata</string>
     <string name="charge_report_max_temp">Suhu maks</string>
-    <string name="charge_report_charger">Pengisi daya</string>
-    <string name="charge_report_started">Mulai pada</string>
     <string name="charge_report_wired">Kabel</string>
     <string name="charge_report_dock">Dok</string>
     <string name="charge_report_empty">Belum ada pengisian daya</string>

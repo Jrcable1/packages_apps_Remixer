@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Διατήρηση"</string>
     <string name="charge_report_battery">"Μπαταρία"</string>
     <string name="charge_report_temp">"Θερμοκρασία"</string>
-    <string name="charge_report_time">"Ώρα"</string>
     <string name="charge_report_title">Αναφορές φόρτισης</string>
     <string name="charge_report_summary">Σύνοψη κάθε φόρτισης όταν αποσυνδέετε</string>
     <string name="charge_report_min_title">Μόνο αν πρόσθεσε τουλάχιστον</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Μέγιστο</string>
     <string name="charge_report_average">Μέσος όρος</string>
     <string name="charge_report_max_temp">Μέγ. θερμοκρασία</string>
-    <string name="charge_report_charger">Φορτιστής</string>
-    <string name="charge_report_started">Ξεκίνησε στις</string>
     <string name="charge_report_wired">Με καλώδιο</string>
     <string name="charge_report_wireless">Ασύρματη</string>
     <string name="charge_report_dock">Βάση σύνδεσης</string>

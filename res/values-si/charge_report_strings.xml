@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"තබාගැනීම"</string>
     <string name="charge_report_battery">"බැටරිය"</string>
     <string name="charge_report_temp">"උෂ්ණත්වය"</string>
-    <string name="charge_report_time">"වේලාව"</string>
     <string name="charge_report_title">ආරෝපණ වාර්තා</string>
     <string name="charge_report_summary">ඔබ විසන්ධි කරන විට එක් එක් ආරෝපණයේ සාරාංශය</string>
     <string name="charge_report_min_title">එය අවම වශයෙන් එකතු වුවහොත් පමණි</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">උච්චතම</string>
     <string name="charge_report_average">සාමාන්‍ය</string>
     <string name="charge_report_max_temp">උපරිම උෂ්ණත්වය</string>
-    <string name="charge_report_charger">චාජරය</string>
-    <string name="charge_report_started">ආරම්භ වූ වේලාව</string>
     <string name="charge_report_wired">රිහැඳි</string>
     <string name="charge_report_wireless">රිහැඳි නොවන</string>
     <string name="charge_report_dock">ඩොක්</string>

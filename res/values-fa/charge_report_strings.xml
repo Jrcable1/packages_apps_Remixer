@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"حفظ"</string>
     <string name="charge_report_battery">"باتری"</string>
     <string name="charge_report_temp">"دما"</string>
-    <string name="charge_report_time">"زمان"</string>
     <string name="charge_report_title">گزارش‌های شارژ</string>
     <string name="charge_report_summary">خلاصه‌ای از هر شارژ هنگام جدا کردن گوشی</string>
     <string name="charge_report_min_title">فقط اگر حداقل این مقدار را اضافه کرده باشد</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">اوج</string>
     <string name="charge_report_average">میانگین</string>
     <string name="charge_report_max_temp">حداکثر دما</string>
-    <string name="charge_report_charger">شارژر</string>
-    <string name="charge_report_started">شروع در</string>
     <string name="charge_report_wired">سیمی</string>
     <string name="charge_report_wireless">بی‌سیم</string>
     <string name="charge_report_dock">داک</string>

@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"रखें"</string>
     <string name="charge_report_battery">"बैटरी"</string>
     <string name="charge_report_temp">"तापमान"</string>
-    <string name="charge_report_time">"समय"</string>
     <string name="charge_report_title">चार्ज रिपोर्ट</string>
     <string name="charge_report_summary">अनप्लग करने पर हर चार्ज का सारांश</string>
     <string name="charge_report_min_title">केवल तभी अगर इतना जुड़ा हो</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">उच्चतम</string>
     <string name="charge_report_average">औसत</string>
     <string name="charge_report_max_temp">अधिकतम तापमान</string>
-    <string name="charge_report_charger">चार्जर</string>
-    <string name="charge_report_started">शुरू हुआ</string>
     <string name="charge_report_wired">वायर्ड</string>
     <string name="charge_report_wireless">वायरलेस</string>
     <string name="charge_report_dock">डॉक</string>

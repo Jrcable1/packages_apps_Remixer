@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"રાખો"</string>
     <string name="charge_report_battery">"બૅટરી"</string>
     <string name="charge_report_temp">"તાપમાન"</string>
-    <string name="charge_report_time">"સમય"</string>
     <string name="charge_report_title">ચાર્જ રિપોર્ટ્સ</string>
     <string name="charge_report_summary">અનપ્લગ કરો ત્યારે દરેક ચાર્જનો સારાંશ</string>
     <string name="charge_report_min_title">માત્ર ત્યારે જો તેણે ઓછામાં ઓછું ઉમેર્યું હોય</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">ટોચ</string>
     <string name="charge_report_average">સરેરાશ</string>
     <string name="charge_report_max_temp">મહત્તમ તાપમાન</string>
-    <string name="charge_report_charger">ચાર્જર</string>
-    <string name="charge_report_started">શરૂ થયું</string>
     <string name="charge_report_wired">વાયર્ડ</string>
     <string name="charge_report_wireless">વાયરલેસ</string>
     <string name="charge_report_dock">ડૉક</string>

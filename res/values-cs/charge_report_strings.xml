@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Zachovat"</string>
     <string name="charge_report_battery">"Baterie"</string>
     <string name="charge_report_temp">"Teplota"</string>
-    <string name="charge_report_time">"Čas"</string>
     <string name="charge_report_title">Přehledy nabíjení</string>
     <string name="charge_report_summary">Shrnutí každého nabíjení po odpojení</string>
     <string name="charge_report_min_title">Pouze pokud přidalo alespoň</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Špička</string>
     <string name="charge_report_average">Průměr</string>
     <string name="charge_report_max_temp">Max. teplota</string>
-    <string name="charge_report_charger">Nabíječka</string>
-    <string name="charge_report_started">Začátek v</string>
     <string name="charge_report_wired">Kabelem</string>
     <string name="charge_report_wireless">Bezdrátově</string>
     <string name="charge_report_dock">Dok</string>

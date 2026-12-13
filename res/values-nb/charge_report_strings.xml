@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Behold"</string>
     <string name="charge_report_battery">"Batteri"</string>
     <string name="charge_report_temp">"Temperatur"</string>
-    <string name="charge_report_time">"Tid"</string>
     <string name="charge_report_title">Laderapporter</string>
     <string name="charge_report_summary">Et sammendrag av hver lading når du kobler fra</string>
     <string name="charge_report_min_title">Bare hvis den la til minst</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Topp</string>
     <string name="charge_report_average">Gjennomsnitt</string>
     <string name="charge_report_max_temp">Maks temp</string>
-    <string name="charge_report_charger">Lader</string>
-    <string name="charge_report_started">Startet kl.</string>
     <string name="charge_report_wired">Kablet</string>
     <string name="charge_report_wireless">Trådløs</string>
     <string name="charge_report_dock">Dokk</string>

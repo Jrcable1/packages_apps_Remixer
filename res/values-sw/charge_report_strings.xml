@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Weka"</string>
     <string name="charge_report_battery">"Betri"</string>
     <string name="charge_report_temp">"Halijoto"</string>
-    <string name="charge_report_time">"Saa"</string>
     <string name="charge_report_title">Ripoti za kuchaji</string>
     <string name="charge_report_summary">Muhtasari wa kila chaji unapotoa chaja</string>
     <string name="charge_report_min_title">Ikiongeza angalau</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Kilele</string>
     <string name="charge_report_average">Wastani</string>
     <string name="charge_report_max_temp">Joto la juu zaidi</string>
-    <string name="charge_report_charger">Chaja</string>
-    <string name="charge_report_started">Ilianza saa</string>
     <string name="charge_report_wired">Yenye waya</string>
     <string name="charge_report_wireless">Isiyotumia waya</string>
     <string name="charge_report_dock">Kituo cha kuchaji</string>

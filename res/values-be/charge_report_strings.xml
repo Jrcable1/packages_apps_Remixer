@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Пакінуць"</string>
     <string name="charge_report_battery">"Акумулятар"</string>
     <string name="charge_report_temp">"Тэмпература"</string>
-    <string name="charge_report_time">"Час"</string>
     <string name="charge_report_title">Справаздачы аб зарадцы</string>
     <string name="charge_report_summary">Падсумаванне кожнай зарадкі пры адключэнні</string>
     <string name="charge_report_min_title">Толькі калі дадала не менш</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Пік</string>
     <string name="charge_report_average">Сярэдняе</string>
     <string name="charge_report_max_temp">Макс. тэмп.</string>
-    <string name="charge_report_charger">Зарадка</string>
-    <string name="charge_report_started">Пачалося ў</string>
     <string name="charge_report_wired">Провадная</string>
     <string name="charge_report_wireless">Бесправадная</string>
     <string name="charge_report_dock">Док-станцыя</string>

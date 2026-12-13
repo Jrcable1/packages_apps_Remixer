@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Съхраняване"</string>
     <string name="charge_report_battery">"Батерия"</string>
     <string name="charge_report_temp">"Температура"</string>
-    <string name="charge_report_time">"Час"</string>
     <string name="charge_report_title">Отчети за зареждане</string>
     <string name="charge_report_summary">Обобщение на всяко зареждане при изключване от зарядното</string>
     <string name="charge_report_min_title">Само ако е добавило поне</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Пик</string>
     <string name="charge_report_average">Средно</string>
     <string name="charge_report_max_temp">Макс. температура</string>
-    <string name="charge_report_charger">Зарядно</string>
-    <string name="charge_report_started">Започнало в</string>
     <string name="charge_report_wired">Кабелно</string>
     <string name="charge_report_wireless">Безжично</string>
     <string name="charge_report_dock">Док станция</string>

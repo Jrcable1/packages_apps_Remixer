@@ -3,7 +3,6 @@
     <string name="charge_report_keep_title">"Задржи"</string>
     <string name="charge_report_battery">"Батерија"</string>
     <string name="charge_report_temp">"Температура"</string>
-    <string name="charge_report_time">"Време"</string>
     <string name="charge_report_title">Извештаји о пуњењу</string>
     <string name="charge_report_summary">Sažetak svakog punjenja kada isključite punjač</string>
     <string name="charge_report_min_title">Samo ako je dodao najmanje</string>
@@ -23,8 +22,6 @@
     <string name="charge_report_peak">Vrh</string>
     <string name="charge_report_average">Prosek</string>
     <string name="charge_report_max_temp">Maks. temp.</string>
-    <string name="charge_report_charger">Punjač</string>
-    <string name="charge_report_started">Počelo u</string>
     <string name="charge_report_wired">Жичано</string>
     <string name="charge_report_wireless">Бежично</string>
     <string name="charge_report_dock">Постоље</string>
