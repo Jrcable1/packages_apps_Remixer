@@ -15,6 +15,7 @@
     <string name="gaming_bypass_state_game">Bypassing for a game</string>
     <string name="gaming_bypass_state_hot">Bypassing while the battery is hot</string>
     <string name="gaming_bypass_state_external">Bypassing for a device app, also with the screen off</string>
+    <string name="gaming_bypass_state_soc_limit">Bypassing at the <xliff:g id="limit" example="80">%1$d</xliff:g>%% charge limit</string>
     <string name="gaming_bypass_hold_title">Hold at a level</string>
     <string name="gaming_bypass_hold_summary">At the level below, the charger powers the phone and the battery stops charging</string>
     <string name="gaming_bypass_level_title">Level</string>

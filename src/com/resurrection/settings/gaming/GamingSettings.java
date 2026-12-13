@@ -39,10 +39,14 @@ public class GamingSettings extends SettingsPreferenceFragment {
     private static final int BYPASS_LEVEL_MIN = 50;
     private static final int BYPASS_LEVEL_MAX = 95;
     private static final int BYPASS_LEVEL_DEFAULT = 80;
+    private static final String SOC_LIMIT = "rr_charge_soc_limit";
+    private static final int SOC_LIMIT_MIN = 70;
+    private static final int SOC_LIMIT_MAX = 100;
     private static final int STATE_LEVEL = 1;
     private static final int STATE_GAME = 2;
     private static final int STATE_HOT = 3;
     private static final int STATE_EXTERNAL = 4;
+    private static final int STATE_SOC_LIMIT = 5;
 
     private static final String PROFILE = "rr_game_profile_default";
     private static final String OVERDRIVE_SUPPORTED = "rr_game_overdrive_supported";
@@ -142,6 +146,12 @@ public class GamingSettings extends SettingsPreferenceFragment {
                 break;
             case STATE_EXTERNAL:
                 status = context.getString(R.string.gaming_bypass_state_external);
+                break;
+            case STATE_SOC_LIMIT:
+                final int limit = Settings.System.getIntForUser(mResolver, SOC_LIMIT,
+                        SOC_LIMIT_MAX, UserHandle.USER_CURRENT);
+                status = context.getString(R.string.gaming_bypass_state_soc_limit,
+                        Math.max(SOC_LIMIT_MIN, Math.min(SOC_LIMIT_MAX, limit)));
                 break;
             default:
                 status = context.getString(R.string.gaming_bypass_state_off);
