@@ -174,10 +174,8 @@ public class IslandLookPreference extends Preference {
 
     private void readApplied() {
         final ContentResolver resolver = getContext().getContentResolver();
-        mAppliedLook = valid(Settings.System.getIntForUser(resolver, IslandSettings.LOOK, 0,
-                UserHandle.USER_CURRENT));
-        mAppliedRim = valid(Settings.System.getIntForUser(resolver, IslandSettings.RIM, 0,
-                UserHandle.USER_CURRENT));
+        mAppliedLook = valid(Settings.System.getInt(resolver, IslandSettings.LOOK, 0));
+        mAppliedRim = valid(Settings.System.getInt(resolver, IslandSettings.RIM, 0));
     }
 
     private static int valid(int value) {
@@ -221,18 +219,12 @@ public class IslandLookPreference extends Preference {
             return;
         }
         final ContentResolver resolver = getContext().getContentResolver();
-        final int thickness = Settings.System.getIntForUser(resolver, KEY_THICKNESS, 100,
-                UserHandle.USER_CURRENT);
-        final int surface = Settings.System.getIntForUser(resolver, KEY_SURFACE, 0,
-                UserHandle.USER_CURRENT);
-        final int rimStrength = Settings.System.getIntForUser(resolver, KEY_RIM_STRENGTH, 100,
-                UserHandle.USER_CURRENT);
-        final boolean sweepGlow = Settings.System.getIntForUser(resolver, KEY_SWEEP_GLOW, 1,
-                UserHandle.USER_CURRENT) != 0;
-        final int sweepColor = Settings.System.getIntForUser(resolver, KEY_SWEEP_COLOR, 0,
-                UserHandle.USER_CURRENT);
-        final int sweepStyle = Settings.System.getIntForUser(resolver, KEY_SWEEP_STYLE, 1,
-                UserHandle.USER_CURRENT);
+        final int thickness = Settings.System.getInt(resolver, KEY_THICKNESS, 100);
+        final int surface = Settings.System.getInt(resolver, KEY_SURFACE, 0);
+        final int rimStrength = Settings.System.getInt(resolver, KEY_RIM_STRENGTH, 100);
+        final boolean sweepGlow = Settings.System.getInt(resolver, KEY_SWEEP_GLOW, 1) != 0;
+        final int sweepColor = Settings.System.getInt(resolver, KEY_SWEEP_COLOR, 0);
+        final int sweepStyle = Settings.System.getInt(resolver, KEY_SWEEP_STYLE, 1);
         preview.setThickness(thickness);
         preview.setSurface(surface);
         preview.setRimStrength(rimStrength);

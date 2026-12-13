@@ -13,7 +13,6 @@ import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.os.UserHandle;
 import android.provider.Settings;
 import android.view.DisplayCutout;
 import android.view.Menu;
@@ -215,8 +214,7 @@ public class IslandSettings extends SettingsPreferenceFragment {
     }
 
     private int get(String key, int def) {
-        return Settings.System.getIntForUser(getContentResolver(), key, def,
-                UserHandle.USER_CURRENT);
+        return Settings.System.getInt(getContentResolver(), key, def);
     }
 
     private void showSample(int sample) {
