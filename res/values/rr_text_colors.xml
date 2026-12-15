@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rr_notification_text_colors">Notification text colors</string>
+    <string name="rr_notification_text_colors_summary">Choose colors for titles and messages</string>
+    <string name="rr_qs_text_colors">Tile text colors</string>
+    <string name="rr_primary_text_color">Primary text color</string>
+    <string name="rr_secondary_text_color">Secondary text color</string>
+    <string name="rr_text_color_stock">Stock</string>
+    <string name="rr_qs_primary_summary">Tile names · %1$s</string>
+    <string name="rr_qs_secondary_summary">Tile status · %1$s</string>
+    <string name="rr_notification_primary_summary">Titles and senders · %1$s</string>
+    <string name="rr_notification_secondary_summary">Messages and details · %1$s</string>
+</resources>

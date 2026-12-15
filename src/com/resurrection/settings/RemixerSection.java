@@ -51,6 +51,8 @@ public class RemixerSection extends SettingsPreferenceFragment {
                 R.string.remixer_statusbar_summary, HubPreviewView.STATUS_BAR, 0),
         QS(R.xml.remixer_qs, R.string.remixer_qs, R.string.remixer_qs_summary,
                 HubPreviewView.QUICK_SETTINGS, 32),
+        NOTIFICATION_COLORS(R.xml.remixer_notification_colors, R.string.rr_notification_text_colors,
+                R.string.rr_notification_text_colors_summary, HubPreviewView.NOTIFICATIONS, -32),
         NOTIFICATIONS(R.xml.remixer_notifications, R.string.remixer_notifications,
                 R.string.remixer_notifications_summary, HubPreviewView.NOTIFICATIONS, -32),
         THEME(R.xml.remixer_theme, R.string.remixer_theme, R.string.remixer_theme_summary,

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/rr_notification_text_colors">
+
+    <com.resurrection.settings.preferences.TextColorPreference
+        android:key="rr_notification_text_primary"
+        android:title="@string/rr_primary_text_color"
+        android:summary="@string/rr_notification_primary_summary" />
+
+    <com.resurrection.settings.preferences.TextColorPreference
+        android:key="rr_notification_text_secondary"
+        android:title="@string/rr_secondary_text_color"
+        android:summary="@string/rr_notification_secondary_summary" />
+</PreferenceScreen>
