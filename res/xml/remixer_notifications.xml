@@ -2,6 +2,14 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     android:title="@string/remixer_notifications">
 
+    <Preference
+        android:key="notification_colors"
+        android:title="@string/rr_notification_text_colors"
+        android:summary="@string/rr_notification_text_colors_summary"
+        android:fragment="com.resurrection.settings.RemixerSection">
+        <extra android:name="section" android:value="notification_colors" />
+    </Preference>
+
     <PreferenceCategory
         android:key="notification_alerts_category"
         android:title="@string/notification_category_alerts">

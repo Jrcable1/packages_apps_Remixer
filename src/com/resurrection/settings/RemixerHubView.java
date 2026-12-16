@@ -55,10 +55,7 @@ public class RemixerHubView extends LinearLayout {
             GamingSettings.class.getName());
     private static final Section MISC = new Section("misc", R.string.remixer_misc,
             R.string.remixer_misc_summary, HubPreviewView.MISC, 128);
-    private static final Section TEXT_COLORS = new Section("notification_colors",
-            R.string.rr_notification_text_colors, R.string.rr_notification_text_colors_summary,
-            HubPreviewView.NOTIFICATIONS, -32);
-    private static final Section[] WIDE = {TEXT_COLORS, GAMING, MISC};
+    private static final Section[] WIDE = {GAMING, MISC};
 
     private final boolean mNight;
     private final int mSurface;
