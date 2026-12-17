@@ -16,8 +16,8 @@
     <string name="rr_portal_files_summary">Match file names in shared storage after three characters</string>
     <string name="rr_portal_notifications">Active notifications</string>
     <string name="rr_portal_notifications_summary">Match visible notification titles in this profile</string>
-    <string name="rr_portal_web">Web shortcut</string>
-    <string name="rr_portal_web_summary">Send the query to your browser only when you tap the result</string>
+    <string name="rr_portal_web">Web search</string>
+    <string name="rr_portal_web_summary">Open Google results in your browser only when you tap the web result</string>
     <string name="rr_portal_history">Remember recent searches</string>
     <string name="rr_portal_history_summary">Keep the last three searches for apps, settings and quick actions. Turning this off clears them next time Portal opens.</string>
 </resources>
