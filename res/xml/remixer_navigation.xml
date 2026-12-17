@@ -20,6 +20,14 @@
             android:defaultValue="0" />
 
         <Preference
+            android:key="portal_page"
+            android:title="@string/rr_portal_title"
+            android:summary="@string/rr_portal_summary"
+            android:fragment="com.resurrection.settings.RemixerSection">
+            <extra android:name="section" android:value="portal" />
+        </Preference>
+
+        <Preference
             android:key="pie_page"
             android:title="@string/pie_title"
             android:summary="@string/pie_summary"
