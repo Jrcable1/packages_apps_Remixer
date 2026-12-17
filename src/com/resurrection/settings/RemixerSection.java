@@ -66,6 +66,8 @@ public class RemixerSection extends SettingsPreferenceFragment {
         NAVIGATION(R.xml.remixer_navigation, R.string.remixer_navigation,
                 R.string.remixer_navigation_summary, HubPreviewView.NAVIGATION, 96,
                 Navigation.class),
+        PORTAL(R.xml.remixer_portal, R.string.rr_portal_title,
+                R.string.rr_portal_summary, HubPreviewView.NAVIGATION, 96, Portal.class),
         NAVBAR(R.xml.remixer_navbar, R.string.remixer_navbar_category,
                 R.string.remixer_navbar_summary, HubPreviewView.NAVIGATION, 96, Navbar.class),
         WEATHER(R.xml.remixer_weather, R.string.remixer_weather,
@@ -150,6 +152,13 @@ public class RemixerSection extends SettingsPreferenceFragment {
         @Override
         protected String sectionKey() {
             return "navigation";
+        }
+    }
+
+    public static class Portal extends RemixerSection {
+        @Override
+        protected String sectionKey() {
+            return "portal";
         }
     }
 
