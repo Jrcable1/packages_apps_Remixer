@@ -16,6 +16,19 @@
             android:summary="@string/remixer_headers_summary" />
     </PreferenceCategory>
 
+    <PreferenceCategory android:title="@string/rr_qs_text_colors">
+
+        <com.resurrection.settings.preferences.TextColorPreference
+            android:key="rr_qs_text_primary"
+            android:title="@string/rr_primary_text_color"
+            android:summary="@string/rr_qs_primary_summary" />
+
+        <com.resurrection.settings.preferences.TextColorPreference
+            android:key="rr_qs_text_secondary"
+            android:title="@string/rr_secondary_text_color"
+            android:summary="@string/rr_qs_secondary_summary" />
+    </PreferenceCategory>
+
     <PreferenceCategory
         android:key="qs_category_motion"
         android:title="@string/qs_category_motion">
