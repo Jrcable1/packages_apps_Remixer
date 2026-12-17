@@ -9,6 +9,12 @@
         android:defaultValue="false" />
 
     <lineageos.preference.SystemSettingSwitchPreference
+        android:key="rr_portal_history"
+        android:title="@string/rr_portal_history"
+        android:summary="@string/rr_portal_history_summary"
+        android:defaultValue="true" />
+
+    <lineageos.preference.SystemSettingSwitchPreference
         android:key="rr_portal_apps"
         android:title="@string/rr_portal_apps"
         android:summary="@string/rr_portal_apps_summary"
