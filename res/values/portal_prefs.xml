@@ -19,5 +19,24 @@
     <string name="rr_portal_web">Web search</string>
     <string name="rr_portal_web_summary">Open Google results in your browser only when you tap the web result</string>
     <string name="rr_portal_history">Remember recent searches</string>
-    <string name="rr_portal_history_summary">Keep the last three searches for apps, settings and quick actions. Turning this off clears them next time Portal opens.</string>
+    <string name="rr_portal_history_summary">Show recent searches or, with learning on, suggested apps and settings. Turning this off clears them next time Portal opens.</string>
+    <string name="rr_portal_initials">Abbreviated matching</string>
+    <string name="rr_portal_initials_summary">Use initials like YTM for YouTube Music or DI for Dynamic Island</string>
+    <string name="rr_portal_contact_actions">Contact actions</string>
+    <string name="rr_portal_contact_actions_summary">With Contacts enabled, open the dialer, a text message or email draft</string>
+    <string name="rr_portal_providers">Multiple search providers</string>
+    <string name="rr_portal_providers_summary">Replace the web shortcut with a row of destinations. Choose and reorder them in Portal. Only a tap sends your query.</string>
+    <string name="rr_portal_shortcuts">App shortcuts</string>
+    <string name="rr_portal_shortcuts_summary">Show shortcuts published by the app in its actions menu</string>
+    <string name="rr_portal_app_actions">App actions</string>
+    <string name="rr_portal_app_actions_summary">Long-press an app for info, permissions, storage, battery, notifications or hiding</string>
+    <string name="rr_portal_ranking">Learn from selections</string>
+    <string name="rr_portal_ranking_summary">Rank apps and settings locally. With recent searches on, show suggested destinations instead of storing typed searches.</string>
+    <string name="rr_portal_aliases">Custom aliases</string>
+    <string name="rr_portal_aliases_summary">Give a result a name using its menu. Manage saved aliases with the sliders in Portal.</string>
+    <string name="rr_portal_pins">Pinned favorites</string>
+    <string name="rr_portal_pins_summary">Pin up to five results from their menus. Favorites appear before you type.</string>
+    <string name="rr_portal_history_limit">History and suggestion limit</string>
+    <string name="rr_portal_manage">Manage Portal</string>
+    <string name="rr_portal_manage_summary">Change provider order, manage favorites and aliases, restore hidden apps or reset ranking</string>
 </resources>

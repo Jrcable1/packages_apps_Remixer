@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:title="@string/rr_portal_title">
 
     <lineageos.preference.SystemSettingSwitchPreference
@@ -13,6 +14,16 @@
         android:title="@string/rr_portal_history"
         android:summary="@string/rr_portal_history_summary"
         android:defaultValue="true" />
+
+    <com.resurrection.settings.preferences.SystemSettingSeekBarPreference
+        android:key="rr_portal_history_limit"
+        android:title="@string/rr_portal_history_limit"
+        android:dependency="rr_portal_history"
+        android:defaultValue="3"
+        android:max="10"
+        app:min="1"
+        app:seekBarIncrement="1"
+        app:showSeekBarValue="true" />
 
     <lineageos.preference.SystemSettingSwitchPreference
         android:key="rr_portal_apps"
@@ -55,4 +66,61 @@
         android:title="@string/rr_portal_web"
         android:summary="@string/rr_portal_web_summary"
         android:defaultValue="false" />
+
+    <lineageos.preference.SystemSettingSwitchPreference
+        android:key="rr_portal_initials"
+        android:title="@string/rr_portal_initials"
+        android:summary="@string/rr_portal_initials_summary"
+        android:defaultValue="true" />
+
+    <lineageos.preference.SystemSettingSwitchPreference
+        android:key="rr_portal_contact_actions"
+        android:title="@string/rr_portal_contact_actions"
+        android:summary="@string/rr_portal_contact_actions_summary"
+        android:defaultValue="true" />
+
+    <lineageos.preference.SystemSettingSwitchPreference
+        android:key="rr_portal_providers"
+        android:title="@string/rr_portal_providers"
+        android:summary="@string/rr_portal_providers_summary"
+        android:defaultValue="false" />
+
+    <lineageos.preference.SystemSettingSwitchPreference
+        android:key="rr_portal_shortcuts"
+        android:title="@string/rr_portal_shortcuts"
+        android:summary="@string/rr_portal_shortcuts_summary"
+        android:defaultValue="false" />
+
+    <lineageos.preference.SystemSettingSwitchPreference
+        android:key="rr_portal_app_actions"
+        android:title="@string/rr_portal_app_actions"
+        android:summary="@string/rr_portal_app_actions_summary"
+        android:defaultValue="true" />
+
+    <lineageos.preference.SystemSettingSwitchPreference
+        android:key="rr_portal_ranking"
+        android:title="@string/rr_portal_ranking"
+        android:summary="@string/rr_portal_ranking_summary"
+        android:defaultValue="false" />
+
+    <lineageos.preference.SystemSettingSwitchPreference
+        android:key="rr_portal_aliases"
+        android:title="@string/rr_portal_aliases"
+        android:summary="@string/rr_portal_aliases_summary"
+        android:defaultValue="false" />
+
+    <lineageos.preference.SystemSettingSwitchPreference
+        android:key="rr_portal_pins"
+        android:title="@string/rr_portal_pins"
+        android:summary="@string/rr_portal_pins_summary"
+        android:defaultValue="false" />
+    <Preference
+        android:key="portal_manage"
+        android:dependency="rr_portal_enabled"
+        android:title="@string/rr_portal_manage"
+        android:summary="@string/rr_portal_manage_summary">
+        <intent android:targetPackage="com.android.systemui"
+            android:targetClass="com.android.systemui.rr.portal.ManagePortal"
+            android:action="com.android.systemui.rr.portal.MANAGE" />
+    </Preference>
 </PreferenceScreen>
