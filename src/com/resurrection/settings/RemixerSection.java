@@ -67,7 +67,7 @@ public class RemixerSection extends SettingsPreferenceFragment {
                 R.string.remixer_navigation_summary, HubPreviewView.NAVIGATION, 96,
                 Navigation.class),
         PORTAL(R.xml.remixer_portal, R.string.rr_portal_title,
-                R.string.rr_portal_summary, HubPreviewView.NAVIGATION, 96, Portal.class),
+                R.string.rr_portal_summary, HubPreviewView.PORTAL, 0, Portal.class),
         NAVBAR(R.xml.remixer_navbar, R.string.remixer_navbar_category,
                 R.string.remixer_navbar_summary, HubPreviewView.NAVIGATION, 96, Navbar.class),
         WEATHER(R.xml.remixer_weather, R.string.remixer_weather,
