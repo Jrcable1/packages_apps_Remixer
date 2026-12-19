@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rr_island_text_colors">Text colors</string>
+    <string name="rr_island_text_follow_qs">Follow QS text colors</string>
+    <string name="rr_island_text_follow_qs_summary">Use Quick Settings primary and secondary colors. Turn off to restore your Island choices. Timer and charging colors stay independent.</string>
+    <string name="rr_island_text_primary_summary">Titles, names and action labels · %1$s</string>
+    <string name="rr_island_text_secondary_summary">Message previews, artists and details · %1$s</string>
+    <string name="rr_island_text_timer">Timer text color</string>
+    <string name="rr_island_text_timer_summary">Timers, call duration and playback times · %1$s</string>
+    <string name="rr_island_text_charging">Charging text color</string>
+    <string name="rr_island_text_charging_summary">Battery percentages, charge status and readings · %1$s</string>
+</resources>

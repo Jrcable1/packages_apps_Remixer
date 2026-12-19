@@ -14,6 +14,40 @@
         android:defaultValue="true" />
 
     <PreferenceCategory
+        android:key="rr_island_text_category"
+        android:title="@string/rr_island_text_colors"
+        android:dependency="rr_island">
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="rr_island_text_follow_qs"
+            android:title="@string/rr_island_text_follow_qs"
+            android:summary="@string/rr_island_text_follow_qs_summary"
+            android:disableDependentsState="true"
+            android:defaultValue="false" />
+
+        <com.resurrection.settings.preferences.TextColorPreference
+            android:key="rr_island_text_primary"
+            android:title="@string/rr_primary_text_color"
+            android:dependency="rr_island_text_follow_qs"
+            android:summary="@string/rr_island_text_primary_summary" />
+
+        <com.resurrection.settings.preferences.TextColorPreference
+            android:key="rr_island_text_secondary"
+            android:title="@string/rr_secondary_text_color"
+            android:dependency="rr_island_text_follow_qs"
+            android:summary="@string/rr_island_text_secondary_summary" />
+
+        <com.resurrection.settings.preferences.TextColorPreference
+            android:key="rr_island_text_timer"
+            android:title="@string/rr_island_text_timer"
+            android:summary="@string/rr_island_text_timer_summary" />
+
+        <com.resurrection.settings.preferences.TextColorPreference
+            android:key="rr_island_text_charging"
+            android:title="@string/rr_island_text_charging"
+            android:summary="@string/rr_island_text_charging_summary" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
         android:key="island_size_category"
         android:title="@string/island_size"
         android:dependency="rr_island">
