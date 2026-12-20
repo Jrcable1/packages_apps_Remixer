@@ -46,4 +46,38 @@
             android:defaultValue="true" />
     </PreferenceCategory>
 
+    <PreferenceCategory
+        android:key="rr_smartbar_category"
+        android:title="@string/rr_smartbar_title">
+
+        <lineageos.preference.SecureSettingSwitchPreference
+            android:key="rr_smartbar_enabled"
+            android:title="@string/rr_smartbar_enable"
+            android:summary="@string/rr_smartbar_summary"
+            android:defaultValue="false" />
+
+        <com.resurrection.settings.preferences.SecureSettingListPreference
+            android:key="rr_smartbar_start_action"
+            android:title="@string/rr_smartbar_start"
+            android:summary="%s"
+            android:entries="@array/rr_smartbar_action_entries"
+            android:entryValues="@array/rr_smartbar_action_values"
+            android:dependency="rr_smartbar_enabled"
+            android:defaultValue="screenshot" />
+
+        <com.resurrection.settings.preferences.SecureSettingListPreference
+            android:key="rr_smartbar_end_action"
+            android:title="@string/rr_smartbar_end"
+            android:summary="%s"
+            android:entries="@array/rr_smartbar_action_entries"
+            android:entryValues="@array/rr_smartbar_action_values"
+            android:dependency="rr_smartbar_enabled"
+            android:defaultValue="notifications" />
+
+        <Preference
+            android:key="rr_smartbar_reset"
+            android:title="@string/rr_smartbar_reset"
+            android:summary="@string/rr_smartbar_reset_summary" />
+    </PreferenceCategory>
+
 </PreferenceScreen>

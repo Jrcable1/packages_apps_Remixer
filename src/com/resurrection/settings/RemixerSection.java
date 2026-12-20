@@ -434,6 +434,17 @@ public class RemixerSection extends SettingsPreferenceFragment {
 
     @Override
     public boolean onPreferenceTreeClick(Preference preference) {
+        if ("rr_smartbar_reset".equals(preference.getKey())) {
+            final TwoStatePreference enabled = findPreference("rr_smartbar_enabled");
+            final ListPreference start = findPreference("rr_smartbar_start_action");
+            final ListPreference end = findPreference("rr_smartbar_end_action");
+            if (enabled != null && start != null && end != null) {
+                enabled.setChecked(false);
+                start.setValue("screenshot");
+                end.setValue("notifications");
+            }
+            return true;
+        }
         final Intent intent = intentFor(getContext(), preference.getKey());
         if (intent == null) {
             return super.onPreferenceTreeClick(preference);
