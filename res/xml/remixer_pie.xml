@@ -34,6 +34,46 @@
             android:summary="%s"
             android:defaultValue="0"
             android:dependency="pie_controls" />
+
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="pie_hide_navbar"
+            android:title="@string/pie_extra_hide_navbar"
+            android:defaultValue="false"
+            android:dependency="pie_controls"
+            android:summary="@string/pie_extra_nav_summary" />
+
+        <com.resurrection.settings.preferences.SystemSettingSeekBarPreference
+            android:key="pie_hold_duration"
+            android:title="@string/pie_extra_hold"
+            android:defaultValue="250"
+            android:dependency="pie_controls"
+            android:max="1000"
+            app:min="150"
+            app:seekBarIncrement="50"
+            app:showSeekBarValue="true"
+            app:valueFormat="@string/pie_extra_ms" />
+
+        <com.resurrection.settings.preferences.SystemSettingSeekBarPreference
+            android:key="pie_edge_width"
+            android:title="@string/pie_extra_edge_width"
+            android:defaultValue="16"
+            android:dependency="pie_controls"
+            android:max="32"
+            app:min="8"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            app:valueFormat="@string/pie_extra_dp" />
+
+        <com.resurrection.settings.preferences.SystemSettingSeekBarPreference
+            android:key="pie_movement_tolerance"
+            android:title="@string/pie_extra_movement_tolerance"
+            android:defaultValue="100"
+            android:dependency="pie_controls"
+            android:max="200"
+            app:min="50"
+            app:seekBarIncrement="10"
+            app:showSeekBarValue="true"
+            app:valueFormat="@string/pie_extra_percent" />
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -43,21 +83,54 @@
         <com.resurrection.settings.preferences.SystemSettingListPreference
             android:key="pie_style"
             android:title="@string/pie_style"
-            android:entries="@array/pie_style_entries"
-            android:entryValues="@array/pie_style_values"
+            android:entries="@array/pie_extra_style_entries"
+            android:entryValues="@array/pie_extra_style_values"
             android:summary="%s"
             android:defaultValue="0"
             android:dependency="pie_controls" />
 
-        <MultiSelectListPreference
-            android:key="pie_items_picker"
-            android:title="@string/pie_items"
-            android:entries="@array/pie_items_entries"
-            android:entryValues="@array/pie_items_values"
-            android:positiveButtonText="@android:string/ok"
-            android:negativeButtonText="@android:string/cancel"
-            android:persistent="false"
+        <com.resurrection.settings.preferences.SystemSettingListPreference
+            android:key="pie_surface_style"
+            android:title="@string/pie_extra_surface_style"
+            android:defaultValue="0"
+            android:dependency="pie_controls"
+            android:entries="@array/pie_extra_surface_style_entries"
+            android:entryValues="@array/pie_extra_surface_style_values"
+            android:summary="%s" />
+
+        <com.resurrection.settings.preferences.SystemSettingColorPreference
+            android:key="pie_first_color"
+            android:title="@string/pie_extra_first_color"
+            android:defaultValue="#ff6200ee"
             android:dependency="pie_controls" />
+
+        <com.resurrection.settings.preferences.SystemSettingColorPreference
+            android:key="pie_second_color"
+            android:title="@string/pie_extra_second_color"
+            android:defaultValue="#ff0000ff"
+            android:dependency="pie_controls" />
+
+        <com.resurrection.settings.preferences.SystemSettingSeekBarPreference
+            android:key="pie_glow_intensity"
+            android:title="@string/pie_extra_glow_intensity"
+            android:defaultValue="60"
+            android:dependency="pie_controls"
+            android:max="100"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            app:valueFormat="@string/pie_extra_percent" />
+
+        <com.resurrection.settings.preferences.SystemSettingSeekBarPreference
+            android:key="pie_neon_transparency"
+            android:title="@string/pie_extra_neon_transparency"
+            android:defaultValue="78"
+            android:dependency="pie_controls"
+            android:max="100"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            app:valueFormat="@string/pie_extra_percent" />
 
         <lineageos.preference.SystemSettingSwitchPreference
             android:key="pie_clock"
@@ -73,11 +146,72 @@
             app:min="60"
             app:showSeekBarValue="true"
             android:dependency="pie_controls" />
+
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="pie_clock_pill"
+            android:title="@string/pie_extra_clock_pill"
+            android:defaultValue="false"
+            android:dependency="pie_clock" />
+
+        <com.resurrection.settings.preferences.SystemSettingSeekBarPreference
+            android:key="pie_ring_spacing"
+            android:title="@string/pie_extra_ring_spacing"
+            android:defaultValue="0"
+            android:dependency="pie_controls"
+            android:max="12"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            app:valueFormat="@string/pie_extra_dp" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="pie_slices_category"
+        android:title="@string/pie_extra_slices" />
+
+    <PreferenceCategory
+        android:key="pie_apps_category"
+        android:title="@string/pie_extra_apps_title">
+
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="pie_apps_enabled"
+            android:title="@string/pie_extra_apps_enabled"
+            android:defaultValue="false"
+            android:dependency="pie_controls"
+            android:summary="@string/pie_extra_apps_enabled_summary" />
+
+        <com.resurrection.settings.preferences.SystemSettingListPreference
+            android:key="pie_apps_mode"
+            android:title="@string/pie_extra_apps_mode"
+            android:defaultValue="0"
+            android:dependency="pie_apps_enabled"
+            android:entries="@array/pie_extra_apps_mode_entries"
+            android:entryValues="@array/pie_extra_apps_mode_values"
+            android:summary="%s" />
+
+        <com.resurrection.settings.preferences.SystemSettingSeekBarPreference
+            android:key="pie_apps_limit"
+            android:title="@string/pie_extra_apps_limit"
+            android:defaultValue="6"
+            android:dependency="pie_apps_enabled"
+            android:max="12"
+            app:min="6"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+
+        <com.resurrection.settings.preferences.SystemSettingListPreference
+            android:key="pie_recent_order"
+            android:title="@string/pie_extra_recent_order"
+            android:defaultValue="0"
+            android:dependency="pie_apps_enabled"
+            android:entries="@array/pie_extra_recent_order_entries"
+            android:entryValues="@array/pie_extra_recent_order_values"
+            android:summary="%s" />
     </PreferenceCategory>
 
     <com.android.settingslib.widget.FooterPreference
         android:key="pie_footer"
-        android:title="@string/pie_footer"
+        android:title="@string/pie_extra_help"
         android:selectable="false" />
 
 </PreferenceScreen>

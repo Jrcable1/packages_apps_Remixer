@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The Resurrected Remix Project
+     SPDX-FileCopyrightText: The RisingOS Android Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="pie_extra_surface_style">Slice style</string>
+    <string name="pie_extra_first_color">First color</string>
+    <string name="pie_extra_second_color">Second color</string>
+    <string name="pie_extra_glow_intensity">Glow intensity</string>
+    <string name="pie_extra_clock_pill">Clock background</string>
+    <string name="pie_extra_ring_spacing">Ring spacing</string>
+    <string name="pie_extra_hold">Hold duration</string>
+    <string name="pie_extra_edge_width">Edge width</string>
+    <string name="pie_extra_movement_tolerance">Movement tolerance</string>
+    <string name="pie_extra_slices">Slices and order</string>
+    <string name="pie_extra_slice_slot">Slice %1$d</string>
+    <string-array name="pie_extra_style_entries"><item>Classic</item><item>Glass</item><item>Neon glow</item><item>Dual neon glow</item><item>Color</item><item>Dual color</item></string-array>
+    <string-array name="pie_extra_style_values" translatable="false"><item>2</item><item>1</item><item>0</item><item>3</item><item>4</item><item>5</item></string-array>
+    <string-array name="pie_extra_slice_entries"><item>None</item><item>Back</item><item>Home</item><item>Recents</item><item>Notifications</item><item>Flashlight</item><item>Screenshot</item><item>Power menu</item><item>Assistant</item><item>Camera</item><item>Wi-Fi</item><item>Bluetooth</item><item>Rotation lock</item><item>Do Not Disturb</item></string-array>
+    <string-array name="pie_extra_slice_values" translatable="false"><item>none</item><item>back</item><item>home</item><item>recents</item><item>notifications</item><item>flashlight</item><item>screenshot</item><item>power</item><item>assistant</item><item>camera</item><item>wifi</item><item>bluetooth</item><item>rotation</item><item>dnd</item></string-array>
+    <string name="pie_extra_apps_enabled">Use third ring</string>
+    <string name="pie_extra_apps_enabled_summary">Show app shortcuts or recent apps in a third ring</string>
+    <string name="pie_extra_apps_title">Third ring</string>
+    <string name="pie_extra_app_slot">App shortcut %1$d</string>
+    <string name="pie_extra_app_none">None</string>
+    <string name="pie_extra_app_choose">Choose an app</string>
+    <string name="pie_extra_icon_pack_title">App icon pack</string>
+    <string name="pie_extra_icon_pack_default">Default app icons</string>
+    <string name="pie_extra_apps_mode">Third ring content</string>
+    <string-array name="pie_extra_apps_mode_entries"><item>Custom app shortcuts</item><item>Recent apps</item></string-array>
+    <string-array name="pie_extra_apps_mode_values" translatable="false"><item>0</item><item>1</item></string-array>
+    <string name="pie_extra_apps_limit">Maximum app slices</string>
+    <string name="pie_extra_recent_order">Recent app order</string>
+    <string-array name="pie_extra_recent_order_entries"><item>Most recent at top</item><item>Most recent at bottom</item></string-array>
+    <string-array name="pie_extra_recent_order_values" translatable="false"><item>0</item><item>1</item></string-array>
+    <string name="pie_extra_hide_navbar">Hide navigation bar</string>
+    <string name="pie_extra_nav_summary">Swipe inward from the navigation edge to show the bar temporarily. Turning off Pie restores normal navigation.</string>
+    <string name="pie_extra_neon_transparency">Neon transparency</string>
+    <string name="pie_extra_ms">%1$d ms</string>
+    <string name="pie_extra_dp">%1$d dp</string>
+    <string name="pie_extra_percent">%1$d%%</string>
+    <string-array name="pie_extra_surface_style_entries">
+        <item>Default</item>
+        <item>Outline</item>
+        <item>Reflected</item>
+        <item>Shaded</item>
+        <item>Thin outline</item>
+        <item>Beveled</item>
+        <item>Two-tone</item>
+        <item>Horizontal gradient</item>
+    </string-array>
+    <string-array name="pie_extra_surface_style_values" translatable="false">
+        <item>0</item><item>1</item><item>2</item><item>3</item>
+        <item>4</item><item>5</item><item>6</item><item>7</item>
+    </string-array>
+    <string name="pie_extra_help">Hold an edge, slide to a slice, then release. A quick swipe still goes back with gesture navigation. Pie stays off on the lock screen.</string>
+</resources>
