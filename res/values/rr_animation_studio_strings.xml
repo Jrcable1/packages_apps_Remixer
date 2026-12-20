@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <resources>
-    <string name="rr_anim_title">RR Animation Studio</string>
+    <string name="rr_anim_title">Animation Studio</string>
     <string name="rr_anim_intro">Make your system motion your own.</string>
     <string name="rr_anim_hub_summary">Window, toast and power menu animations</string>
     <string name="rr_anim_window">Window animations</string>
