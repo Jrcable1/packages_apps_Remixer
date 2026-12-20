@@ -36,6 +36,7 @@ public class HubPreviewView extends View {
     public static final int MISC = 6;
     public static final int GAMING = 7;
     public static final int PORTAL = 8;
+    public static final int ANIMATIONS = 9;
 
     /** Pulse bar heights in dp, left to right. */
     private static final long FRAME_MS = 16;
@@ -185,9 +186,25 @@ public class HubPreviewView extends View {
             case GAMING:
                 drawGaming(canvas, w, h);
                 break;
+            case ANIMATIONS:
+                drawAnimations(canvas, w, h);
+                break;
             default:
                 drawMisc(canvas, w, h);
                 break;
+        }
+    }
+
+    private void drawAnimations(Canvas canvas, float w, float h) {
+        float cardW = Math.min(w * 0.42f, dp(52));
+        float cardH = Math.min(h * 0.60f, dp(46));
+        for (int i = -1; i <= 1; i++) {
+            canvas.save();
+            canvas.translate(w / 2f + i * cardW * 0.25f, h / 2f);
+            canvas.rotate(i * 15f);
+            mRect.set(-cardW / 2f, -cardH / 2f, cardW / 2f, cardH / 2f);
+            fill(canvas, mRect, dp(6), i == 0 ? mHi : mMid);
+            canvas.restore();
         }
     }
 

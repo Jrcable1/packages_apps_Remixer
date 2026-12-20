@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="rr_anim_title">RR Animation Studio</string>
+    <string name="rr_anim_intro">Make your system motion your own.</string>
+    <string name="rr_anim_hub_summary">Window, toast and power menu animations</string>
+    <string name="rr_anim_window">Window animations</string>
+    <string name="rr_anim_window_summary">Choose how supported apps and dialogs open and close.</string>
+    <string name="rr_anim_toast">Toast animations</string>
+    <string name="rr_anim_toast_summary">Customize how system text messages appear and disappear.</string>
+    <string name="rr_anim_power">Power menu animations</string>
+    <string name="rr_anim_power_summary">Customize the power menu and its button feedback.</string>
+    <string name="rr_anim_default">Default</string>
+    <string name="rr_anim_rotation">Rotation</string>
+    <string name="rr_anim_flip">Flip</string>
+    <string name="rr_anim_zoom">Zoom</string>
+    <string name="rr_anim_scale">Scale</string>
+    <string name="rr_anim_slide">Slide</string>
+    <string name="rr_anim_fade">Fade</string>
+    <string name="rr_anim_bounce">Bounce</string>
+    <string name="rr_anim_default_desc">Keep the original Android or RR animation. Preview is illustrative.</string>
+    <string name="rr_anim_rotation_desc">Rotate and fade around the center.</string>
+    <string name="rr_anim_flip_desc">Fold inward horizontally, then expand.</string>
+    <string name="rr_anim_zoom_desc">Scale smoothly from the center.</string>
+    <string name="rr_anim_slide_desc">Slide vertically while fading.</string>
+    <string name="rr_anim_fade_desc">Fade in or out without movement.</string>
+    <string name="rr_anim_bounce_desc">Scale with a gentle overshoot on entry.</string>
+    <string name="rr_anim_enter">Appear</string>
+    <string name="rr_anim_exit">Disappear</string>
+    <string name="rr_anim_style">Animation style</string>
+    <string name="rr_anim_action_style">Action button feedback</string>
+    <string name="rr_anim_speed">Speed</string>
+    <string name="rr_anim_speed_value">Speed · %1$s×</string>
+    <string name="rr_anim_speed_info">0.5× is slower; 1.5× is faster. Custom styles only. System animation scales are still respected.</string>
+    <string name="rr_anim_back">Back</string>
+    <string name="rr_anim_play">Play preview</string>
+    <string name="rr_anim_preview_window">App window</string>
+    <string name="rr_anim_preview_toast">Operation completed</string>
+    <string name="rr_anim_preview_emergency">Emergency</string>
+    <string name="rr_anim_preview_power">Power off</string>
+    <string name="rr_anim_preview_restart">Restart</string>
+    <string name="rr_anim_preview_screenshot">Screenshot</string>
+    <string name="rr_anim_apply">Apply</string>
+    <string name="rr_anim_applied">Animation settings applied</string>
+    <string name="rr_anim_error">Could not save every animation setting</string>
+    <string name="rr_anim_reset">Reset selections</string>
+    <string name="rr_anim_reset_all">Reset all animations</string>
+    <string name="rr_anim_reset_message">Restore the original animation styles and speeds?</string>
+    <string name="rr_anim_current_pair">%1$s in · %2$s out</string>
+</resources>
