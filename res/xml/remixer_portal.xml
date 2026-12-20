@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/rr_portal_title">
+
+    <lineageos.preference.SystemSettingSwitchPreference
+        android:key="rr_portal_enabled"
+        android:title="@string/rr_portal_enabled"
+        android:summary="@string/rr_portal_enabled_summary"
+        android:defaultValue="false" />
+
+    <lineageos.preference.SystemSettingSwitchPreference
+        android:key="rr_portal_apps"
+        android:title="@string/rr_portal_apps"
+        android:summary="@string/rr_portal_apps_summary"
+        android:defaultValue="true" />
+
+    <lineageos.preference.SystemSettingSwitchPreference
+        android:key="rr_portal_settings"
+        android:title="@string/rr_portal_settings"
+        android:summary="@string/rr_portal_settings_summary"
+        android:defaultValue="true" />
+
+    <lineageos.preference.SystemSettingSwitchPreference
+        android:key="rr_portal_tools"
+        android:title="@string/rr_portal_tools"
+        android:summary="@string/rr_portal_tools_summary"
+        android:defaultValue="true" />
+
+    <lineageos.preference.SystemSettingSwitchPreference
+        android:key="rr_portal_contacts"
+        android:title="@string/rr_portal_contacts"
+        android:summary="@string/rr_portal_contacts_summary"
+        android:defaultValue="false" />
+
+    <lineageos.preference.SystemSettingSwitchPreference
+        android:key="rr_portal_files"
+        android:title="@string/rr_portal_files"
+        android:summary="@string/rr_portal_files_summary"
+        android:defaultValue="false" />
+
+    <lineageos.preference.SystemSettingSwitchPreference
+        android:key="rr_portal_notifications"
+        android:title="@string/rr_portal_notifications"
+        android:summary="@string/rr_portal_notifications_summary"
+        android:defaultValue="false" />
+
+    <lineageos.preference.SystemSettingSwitchPreference
+        android:key="rr_portal_web"
+        android:title="@string/rr_portal_web"
+        android:summary="@string/rr_portal_web_summary"
+        android:defaultValue="false" />
+</PreferenceScreen>

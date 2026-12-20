@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rr_portal_title">Portal</string>
+    <string name="rr_portal_summary">Swipe up with three fingers to find apps, settings and actions</string>
+    <string name="rr_portal_enabled">Enable Portal</string>
+    <string name="rr_portal_enabled_summary">Swipe up with three fingers while unlocked. Swipe down keeps its existing action.</string>
+    <string name="rr_portal_apps">Apps</string>
+    <string name="rr_portal_apps_summary">Find apps on this profile by name</string>
+    <string name="rr_portal_settings">Settings and Remixer</string>
+    <string name="rr_portal_settings_summary">Open Android settings and jump to RR preferences</string>
+    <string name="rr_portal_tools">Quick actions</string>
+    <string name="rr_portal_tools_summary">Calculator, timers, battery, flashlight and device controls</string>
+    <string name="rr_portal_contacts">Contacts</string>
+    <string name="rr_portal_contacts_summary">Look up contact names after two characters</string>
+    <string name="rr_portal_files">Files</string>
+    <string name="rr_portal_files_summary">Match file names in shared storage after three characters</string>
+    <string name="rr_portal_notifications">Active notifications</string>
+    <string name="rr_portal_notifications_summary">Match visible notification titles in this profile</string>
+    <string name="rr_portal_web">Web shortcut</string>
+    <string name="rr_portal_web_summary">Send the query to your browser only when you tap the result</string>
+</resources>
