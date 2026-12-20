@@ -177,7 +177,7 @@ public class RemixerHubView extends LinearLayout {
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         animationParams.topMargin = dp(10);
         Section animations = new Section("animations", R.string.rr_anim_title,
-                R.string.rr_anim_hub_summary, HubPreviewView.ANIMATIONS, 0);
+                R.string.rr_anim_hub_summary, HubPreviewView.ANIMATIONS, 8);
         bindCard(animationCard, animations, accent);
         animationCard.setOnClickListener(v -> start(new Intent(context, AnimationStudioActivity.class)));
         grid.addView(animationCard, animationParams);

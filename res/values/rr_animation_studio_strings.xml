@@ -25,6 +25,7 @@
     <string name="rr_anim_slide_desc">Slide vertically while fading.</string>
     <string name="rr_anim_fade_desc">Fade in or out without movement.</string>
     <string name="rr_anim_bounce_desc">Scale with a gentle overshoot on entry.</string>
+    <string name="rr_anim_preview_direction">Preview direction</string>
     <string name="rr_anim_enter">Appear</string>
     <string name="rr_anim_exit">Disappear</string>
     <string name="rr_anim_style">Animation style</string>
