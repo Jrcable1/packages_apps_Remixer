@@ -36,6 +36,9 @@ public class HubPreviewView extends View {
     public static final int MISC = 6;
     public static final int GAMING = 7;
     public static final int PORTAL = 8;
+    public static final int ANIMATIONS = 9;
+    public static final int ANIMATION_TOAST = 10;
+    public static final int ANIMATION_POWER = 11;
 
     /** Pulse bar heights in dp, left to right. */
     private static final long FRAME_MS = 16;
@@ -185,9 +188,118 @@ public class HubPreviewView extends View {
             case GAMING:
                 drawGaming(canvas, w, h);
                 break;
+            case ANIMATIONS:
+                drawAnimations(canvas, w, h);
+                break;
+            case ANIMATION_TOAST:
+                drawAnimationToast(canvas, w, h);
+                break;
+            case ANIMATION_POWER:
+                drawAnimationPower(canvas, w, h);
+                break;
             default:
                 drawMisc(canvas, w, h);
                 break;
+        }
+    }
+
+    /** Three staggered app windows, scaled for both the hub tile and the editor stage. */
+    private void drawAnimations(Canvas canvas, float w, float h) {
+        float cardH = Math.min(h * 0.72f, dp(128));
+        float cardW = Math.min(w * 0.41f, cardH * 0.71f);
+        float radius = Math.max(dp(3), cardW * 0.12f);
+        if (cardW <= 0 || cardH <= 0) return;
+
+        for (int i = 0; i < 3; i++) {
+            canvas.save();
+            float shift = (i - 1) * cardW * 0.48f;
+            canvas.translate(w / 2f + shift, h / 2f + (i - 1) * cardH * 0.065f);
+            canvas.rotate(i == 0 ? -14f : i == 1 ? -4f : 10f);
+            mRect.set(-cardW / 2f, -cardH / 2f, cardW / 2f, cardH / 2f);
+            int top = ColorUtils.blendARGB(mDeep, mHi, 0.48f + i * 0.12f);
+            int bottom = ColorUtils.blendARGB(mDeep, mMid, 0.42f + i * 0.08f);
+            mFill.setColor(Color.WHITE);
+            mFill.setShader(new LinearGradient(mRect.left, mRect.top, mRect.right, mRect.bottom,
+                    top, bottom, Shader.TileMode.CLAMP));
+            canvas.drawRoundRect(mRect, radius, radius, mFill);
+            mFill.setShader(null);
+            mLine.setStrokeWidth(Math.max(dp(0.6f), cardW * 0.012f));
+            mLine.setColor(ColorUtils.setAlphaComponent(mHi, 100));
+            canvas.drawRoundRect(mRect, radius, radius, mLine);
+
+            float left = -cardW * 0.34f;
+            float topY = -cardH * 0.35f;
+            mFill.setColor(mHi);
+            canvas.drawCircle(left + cardW * 0.05f, topY, cardW * 0.055f, mFill);
+            mFill.setColor(0xBFFFFFFF);
+            canvas.drawCircle(cardW * 0.28f, topY, cardW * 0.026f, mFill);
+            canvas.drawCircle(cardW * 0.37f, topY, cardW * 0.026f, mFill);
+
+            for (int line = 0; line < 4; line++) {
+                float y = -cardH * 0.15f + line * cardH * 0.15f;
+                float length = cardW * (line == 3 ? 0.44f : line == 1 ? 0.62f : 0.68f);
+                mRect.set(left, y, left + length, y + cardH * 0.045f);
+                fill(canvas, mRect, cardH * 0.0225f,
+                        ColorUtils.setAlphaComponent(mHi, line == 0 ? 150 : 95));
+            }
+            canvas.restore();
+        }
+    }
+
+    private void drawAnimationToast(Canvas canvas, float w, float h) {
+        float toastW = Math.min(w * 0.87f, dp(168));
+        float toastH = Math.min(h * 0.43f, dp(34));
+        if (toastW <= 0 || toastH <= 0) return;
+        float left = (w - toastW) / 2f;
+        float cy = h / 2f;
+        mRect.set(left, cy - toastH / 2f, left + toastW, cy + toastH / 2f);
+        fill(canvas, mRect, toastH / 2f, ColorUtils.blendARGB(mDeep, mMid, 0.45f));
+        mLine.setStrokeWidth(dp(0.7f));
+        mLine.setColor(mSoft);
+        canvas.drawRoundRect(mRect, toastH / 2f, toastH / 2f, mLine);
+        float radius = toastH * 0.22f;
+        float cx = left + Math.min(toastH * 0.43f, toastW * 0.21f);
+        mFill.setColor(mHi);
+        canvas.drawCircle(cx, cy, radius, mFill);
+        icon(canvas, "M5 12L10 17L19 7", cx - radius, cy - radius,
+                radius * 2f, 24, 2.5f, mDeep);
+
+        String sample = getContext().getString(R.string.rr_anim_preview_toast);
+        float tx = cx + radius + dp(5);
+        mText.setTypeface(Typeface.DEFAULT);
+        mText.setTextSize(dp(8.5f));
+        float available = left + toastW - dp(6) - tx;
+        if (mText.measureText(sample) <= available) {
+            text(canvas, sample, tx, cy, 8.5f, Typeface.DEFAULT, Color.WHITE, Paint.Align.LEFT);
+        } else if (available > 0) {
+            // On narrower devices/locales use a neutral miniature text illustration.
+            mRect.set(tx, cy - dp(4), tx + available, cy - dp(1));
+            fill(canvas, mRect, dp(1.5f), 0xBFFFFFFF);
+            mRect.set(tx, cy + dp(2), tx + available * 0.66f, cy + dp(5));
+            fill(canvas, mRect, dp(1.5f), 0x66FFFFFF);
+        }
+    }
+
+    private void drawAnimationPower(Canvas canvas, float w, float h) {
+        float size = Math.min(Math.min(w * 0.37f, h * 0.62f), dp(48));
+        if (size <= 0) return;
+        float gap = size * 0.16f;
+        float left = (w - size * 2f - gap) / 2f;
+        float top = (h - size) / 2f;
+        for (int i = 0; i < 2; i++) {
+            float x = left + i * (size + gap);
+            mRect.set(x, top, x + size, top + size);
+            fill(canvas, mRect, size * 0.25f,
+                    ColorUtils.blendARGB(mDeep, mMid, i == 0 ? 0.63f : 0.40f));
+            mLine.setStrokeWidth(dp(0.7f));
+            mLine.setColor(mSoft);
+            canvas.drawRoundRect(mRect, size * 0.25f, size * 0.25f, mLine);
+            float glyph = size * 0.54f;
+            float gx = x + (size - glyph) / 2f;
+            float gy = top + (size - glyph) / 2f;
+            icon(canvas, i == 0 ? "M12 3V11 M7 5.5a8 8 0 1 0 10 0"
+                    : "M20 10a8 8 0 1 0 0 4 M20 4V10H14",
+                    gx, gy, glyph, 24, 1.8f, Color.WHITE);
         }
     }
 
