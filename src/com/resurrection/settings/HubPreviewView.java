@@ -35,6 +35,7 @@ public class HubPreviewView extends View {
     public static final int NAVIGATION = 5;
     public static final int MISC = 6;
     public static final int GAMING = 7;
+    public static final int PORTAL = 8;
 
     /** Pulse bar heights in dp, left to right. */
     private static final long FRAME_MS = 16;
@@ -177,6 +178,9 @@ public class HubPreviewView extends View {
                 break;
             case NAVIGATION:
                 drawNavigation(canvas, w, h);
+                break;
+            case PORTAL:
+                drawPortal(canvas, w, h);
                 break;
             case GAMING:
                 drawGaming(canvas, w, h);
@@ -334,6 +338,46 @@ public class HubPreviewView extends View {
         }
         mRect.set(w / 2 - dp(22), h - dp(15), w / 2 + dp(22), h - dp(10));
         fill(canvas, mRect, dp(2.5f), 0xD9FFFFFF);
+    }
+
+    /** Static example of Portal. No queries, keyboard or animation in the header. */
+    private void drawPortal(Canvas canvas, float w, float h) {
+        float cx = w / 2, cy = h / 2 + dp(3);
+        float half = Math.min(cx - dp(2), dp(65));
+        float left = cx - half, right = cx + half;
+        float bar = cy - dp(13), row = cy + dp(14);
+        float radius = dp(9);
+        mRect.set(left, bar - dp(12), right, bar + dp(12));
+        fill(canvas, mRect, radius, ColorUtils.setAlphaComponent(mDeep, 218));
+        mLine.setStrokeWidth(dp(0.9f));
+        mLine.setColor(mHi);
+        canvas.drawRoundRect(mRect, radius, radius, mLine);
+
+        Path mark = PathParser.createPathFromPathData(MARK);
+        mMatrix.setScale(dp(14) / 100f, dp(14) / 100f);
+        mMatrix.postTranslate(left + dp(7), bar - dp(5.1f));
+        mark.transform(mMatrix);
+        mFill.setColor(mHi);
+        canvas.drawPath(mark, mFill);
+        mLine.setColor(mSoft);
+        canvas.drawLine(left + dp(26), bar - dp(6), left + dp(26), bar + dp(6), mLine);
+        float x = left + dp(32);
+        text(canvas, "Wi", x, bar, 10, mFont, Color.WHITE, Paint.Align.LEFT);
+        float caret = x + mText.measureText("Wi") + dp(1.5f);
+        mLine.setColor(mHi);
+        canvas.drawLine(caret, bar - dp(5), caret, bar + dp(5), mLine);
+        icon(canvas, "M6 6L18 18M18 6L6 18", right - dp(19), bar - dp(7),
+                dp(14), 24, 2.3f, Color.WHITE);
+
+        mRect.set(left, row - dp(11), right, row + dp(11));
+        fill(canvas, mRect, radius, ColorUtils.setAlphaComponent(mDeep, 192));
+        mLine.setStrokeWidth(dp(0.7f));
+        mLine.setColor(mSoft);
+        canvas.drawRoundRect(mRect, radius, radius, mLine);
+        icon(canvas, WIFI, left + dp(6), row - dp(7), dp(15), 24, 2.4f, mHi);
+        text(canvas, "Wi-Fi", x, row, 9, mFont, Color.WHITE, Paint.Align.LEFT);
+        icon(canvas, "M9 5L16 12L9 19", right - dp(18), row - dp(6),
+                dp(12), 24, 2.5f, mHi);
     }
 
     private void drawGaming(Canvas canvas, float w, float h) {
