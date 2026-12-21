@@ -61,7 +61,7 @@ public final class AnimationStudioActivity extends Activity {
             R.string.rr_anim_bounce_desc};
     private static final String[] IN_KEYS = {RrAnimationStyle.WINDOW, RrAnimationStyle.TOAST_IN,
             RrAnimationStyle.POWER_IN};
-    private static final String[] OUT_KEYS = {RrAnimationStyle.WINDOW, RrAnimationStyle.TOAST_OUT,
+    private static final String[] OUT_KEYS = {RrAnimationStyle.WINDOW_EXIT, RrAnimationStyle.TOAST_OUT,
             RrAnimationStyle.POWER_OUT};
     private static final String[] SPEED_KEYS = {RrAnimationStyle.WINDOW_SPEED,
             RrAnimationStyle.TOAST_SPEED, RrAnimationStyle.POWER_SPEED};
@@ -340,10 +340,8 @@ public final class AnimationStudioActivity extends Activity {
             space(details, 8);
             int selected = readStyle(IN_KEYS[i]);
             TextView state = label(NAMES[selected], 12, 0xEEFFFFFF, true);
-            if (i != WINDOW) {
-                state.setText(getString(R.string.rr_anim_current_pair,
-                        getString(NAMES[selected]), getString(NAMES[readStyle(OUT_KEYS[i])])));
-            }
+            state.setText(getString(R.string.rr_anim_current_pair,
+                    getString(NAMES[selected]), getString(NAMES[readStyle(OUT_KEYS[i])])));
             details.addView(state);
             card.addView(details, new LinearLayout.LayoutParams(0, -2, 0.60f));
 
@@ -440,9 +438,7 @@ public final class AnimationStudioActivity extends Activity {
             group.addView(choice, new RadioGroup.LayoutParams(-1, -2));
             if (style == selected()) group.check(id);
             choice.setOnClickListener(v -> {
-                if (mPage == WINDOW) {
-                    mIn = mOut = style;
-                } else if (mExit) {
+                if (mExit) {
                     mOut = style;
                 } else {
                     mIn = style;
@@ -676,7 +672,7 @@ public final class AnimationStudioActivity extends Activity {
 
     private void apply() {
         boolean ok = put(IN_KEYS[mPage], mIn);
-        if (mPage != WINDOW) ok &= put(OUT_KEYS[mPage], mOut);
+        ok &= put(OUT_KEYS[mPage], mOut);
         ok &= put(SPEED_KEYS[mPage], mSpeed);
         if (mPage == POWER) ok &= put(RrAnimationStyle.POWER_ACTION, mAction);
         Toast.makeText(this, ok ? R.string.rr_anim_applied : R.string.rr_anim_error,
@@ -687,7 +683,7 @@ public final class AnimationStudioActivity extends Activity {
         boolean ok = true;
         for (int i = 0; i < IN_KEYS.length; i++) {
             ok &= put(IN_KEYS[i], RrAnimationStyle.DEFAULT);
-            if (i != WINDOW) ok &= put(OUT_KEYS[i], RrAnimationStyle.DEFAULT);
+            ok &= put(OUT_KEYS[i], RrAnimationStyle.DEFAULT);
             ok &= put(SPEED_KEYS[i], RrAnimationStyle.DEFAULT_SPEED);
         }
         ok &= put(RrAnimationStyle.POWER_ACTION, RrAnimationStyle.DEFAULT);
